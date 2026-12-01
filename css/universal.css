@@ -79,28 +79,34 @@ h1, h2, h3 {
     border-radius: 999px;
 }
 
-/* Collapsible sidebar menu */
-.site-sidebar {
-    position: relative;
-}
-
-.site-sidebar summary {
+/* Sidebar menu toggle */
+.site-menu-toggle {
+    background: transparent;
+    border: 0;
     color: #D0680F;
     cursor: pointer;
+    font-family: inherit;
     font-size: 1.9rem;
-    list-style: none;
+    line-height: 1;
+    padding: 4px;
 }
 
-.site-sidebar summary::-webkit-details-marker {
-    display: none;
+.site-menu-toggle:focus-visible {
+    border-radius: 6px;
+    outline: 3px solid #89330A;
+    outline-offset: 3px;
 }
 
-.site-sidebar[open] summary {
+.site-menu-toggle[aria-expanded="true"] {
     color: #89330A;
     position: fixed;
     right: 25px;
     top: 28px;
     z-index: 30;
+}
+
+.sidebar-menu[hidden] {
+    display: none !important;
 }
 
 .sidebar-menu {
@@ -248,6 +254,34 @@ h1, h2, h3 {
     white-space: nowrap;
 }
 
+/* Keep the header navigation on its own row while the viewport is narrow. */
+@media (max-width: 900px) {
+    .header {
+        flex-wrap: wrap;
+        padding: 20px 28px;
+    }
+
+    .logo img {
+        width: 165px;
+    }
+
+    .nav-icon {
+        width: auto;
+    }
+
+    .main-nav {
+        flex-basis: 100%;
+        justify-content: center;
+        margin-top: 14px;
+        order: 3;
+    }
+
+    .main-nav a {
+        padding-left: clamp(10px, 2vw, 20px);
+        padding-right: clamp(10px, 2vw, 20px);
+    }
+}
+
 /* Shared mobile layout */
 @media (max-width: 620px) {
     .header {
@@ -263,19 +297,9 @@ h1, h2, h3 {
         width: auto;
     }
 
+    /* Use the larger tap targets in the sidebar on phones. */
     .main-nav {
-        gap: 0;
-        justify-content: space-between;
-        margin-top: 16px;
-        order: 3;
-        padding: 6px 8px;
-        width: 100%;
-    }
-
-    .main-nav a {
-        font-size: 0.55rem;
-        letter-spacing: 0.03em;
-        padding: 9px 5px;
+        display: none;
     }
 
     .footer {

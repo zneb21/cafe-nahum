@@ -34,16 +34,15 @@
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="index.html">HOME</a>
                 <a href="about.html">ABOUT</a>
-                <a class="active" href="services.html">MENU</a>
+                <a class="active" href="services.html" aria-current="page">MENU</a>
                 <a href="gallery.html">GALLERY</a>
                 <a href="contact.html">CONTACT</a>
             </nav>
 
             <!-- Sidebar Menu Button -->
             <div class="nav-icon">
-                <details class="site-sidebar">
-                    <summary aria-label="Open sidebar"><i class="bi bi-list"></i></summary>
-                    <nav class="sidebar-menu" aria-label="Sidebar navigation">
+                <button class="site-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+                    <nav class="sidebar-menu" id="sidebar-menu" aria-label="Sidebar navigation" hidden>
                         <a class="sidebar-logo" href="index.html"><img src="images/nahumlogo.png" alt="Cafe Nahum"></a>
                         <a href="index.html">Home</a>
                         <a href="about.html">About</a>
@@ -61,7 +60,6 @@
                             <p>© 2026 Café Nahum</p>
                         </div>
                     </nav>
-                </details>
             </div>
 
     </header>
@@ -84,14 +82,14 @@
                     <h2><i class="bi bi-cup-hot"></i> Nahum House Blends</h2>
                     <div class="menu-heading"><span></span><span>16oz</span><span>22oz</span></div>
                     <ul class="menu-list">
-                        <li><span>Nahum Latte</span><b>155.00</b><b>138.00</b></li>
-                        <li><span>Biscoff</span><b>159.00</b><b>139.00</b></li>
-                        <li><span>Nutella</span><b>159.00</b><b>139.00</b></li>
-                        <li><span>Coco Latte</span><b>139.00</b><b>129.00</b></li>
-                        <li><span>Pumpkin Spice</span><b>139.00</b><b>129.00</b></li>
-                        <li><span>Soda Espresso</span><b>139.00</b><b>129.00</b></li>
-                        <li><span>White Mocha</span><b>139.00</b><b>129.00</b></li>
-                        <li><span>Dark Mocha</span><b>139.00</b><b>129.00</b></li>
+                        <li><span>Nahum Latte</span><b>138.00</b><b>155.00</b></li>
+                        <li><span>Biscoff</span><b>139.00</b><b>159.00</b></li>
+                        <li><span>Nutella</span><b>139.00</b><b>159.00</b></li>
+                        <li><span>Coco Latte</span><b>129.00</b><b>139.00</b></li>
+                        <li><span>Pumpkin Spice</span><b>129.00</b><b>139.00</b></li>
+                        <li><span>Soda Espresso</span><b>129.00</b><b>139.00</b></li>
+                        <li><span>White Mocha</span><b>129.00</b><b>139.00</b></li>
+                        <li><span>Dark Mocha</span><b>129.00</b><b>139.00</b></li>
                     </ul>
                     <img class="menu-photo house-photo" src="images/drink (3).jpg" alt="Biscoff and chocolate iced drinks">
                 </section>
@@ -100,13 +98,13 @@
                     <h2><i class="bi bi-leaf"></i> Matcha Series</h2>
                     <div class="menu-heading"><span></span><span>16oz</span><span>22oz</span></div>
                     <ul class="menu-list">
-                        <li><span>Matcha Latte</span><b>129.00</b><b>119.00</b></li>
-                        <li><span>Coco Matcha</span><b>149.00</b><b>129.00</b></li>
-                        <li><span>Strawberry Matcha</span><b>149.00</b><b>129.00</b></li>
-                        <li><span>Caramel Matcha</span><b>149.00</b><b>119.00</b></li>
-                        <li><span>Biscoff Matcha</span><b>169.00</b><b>149.00</b></li>
-                        <li><span>Dirty Matcha</span><b>169.00</b><b>149.00</b></li>
-                        <li><span>Soda Matcha</span><b>139.00</b><b>129.00</b></li>
+                        <li><span>Matcha Latte</span><b>119.00</b><b>129.00</b></li>
+                        <li><span>Coco Matcha</span><b>129.00</b><b>149.00</b></li>
+                        <li><span>Strawberry Matcha</span><b>129.00</b><b>149.00</b></li>
+                        <li><span>Caramel Matcha</span><b>119.00</b><b>149.00</b></li>
+                        <li><span>Biscoff Matcha</span><b>149.00</b><b>169.00</b></li>
+                        <li><span>Dirty Matcha</span><b>149.00</b><b>169.00</b></li>
+                        <li><span>Soda Matcha</span><b>129.00</b><b>139.00</b></li>
                     </ul>
                     <img class="menu-photo matcha-photo" src="images/drink (2).jpg" alt="Iced matcha latte">
                 </section>
@@ -184,6 +182,7 @@
         </div>
     </footer>
 
+    <script src="js/main.js" defer></script>
 </body>
 
 </html>

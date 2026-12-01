@@ -108,6 +108,21 @@
     width: 100%;
 }
 
+.gallery-image-trigger {
+    background: transparent;
+    border: 0;
+    cursor: zoom-in;
+    display: block;
+    padding: 0;
+    width: 100%;
+}
+
+.gallery-image-trigger:focus-visible {
+    border-radius: 2px;
+    outline: 3px solid #89330A;
+    outline-offset: 3px;
+}
+
 .gallery-card--portrait img {
     background: #eadab8;
     object-fit: contain;
@@ -150,6 +165,57 @@
 .gallery-card:nth-child(8) { transform: rotate(1.2deg); }
 .gallery-card:nth-child(9) { transform: rotate(-1.2deg); }
 
+/* Larger gallery view */
+.gallery-lightbox {
+    background: #F8EBD3;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(36, 27, 18, 0.35);
+    box-sizing: border-box;
+    max-height: 94vh;
+    max-width: 94vw;
+    padding: 14px;
+}
+
+.gallery-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gallery-lightbox::backdrop {
+    background: rgba(24, 18, 12, 0.78);
+}
+
+.gallery-lightbox-close {
+    align-self: flex-end;
+    background: #89330A;
+    border: 0;
+    border-radius: 999px;
+    color: #F8EBD3;
+    cursor: pointer;
+    font: 600 0.95rem 'Poppins', sans-serif;
+    padding: 9px 18px;
+}
+
+.gallery-lightbox-close:hover {
+    background: #D0680F;
+}
+
+.gallery-lightbox-close:focus-visible {
+    outline: 3px solid #D0680F;
+    outline-offset: 3px;
+}
+
+.gallery-lightbox-image {
+    display: block;
+    height: auto;
+    max-height: calc(94vh - 82px);
+    max-width: calc(94vw - 28px);
+    object-fit: contain;
+    width: auto;
+}
+
 @media (max-width: 900px) {
     .gallery-heading h1 {
         font-size: clamp(4.8rem, 15vw, 8rem);
@@ -167,6 +233,16 @@
 }
 
 @media (max-width: 620px) {
+    .gallery-lightbox {
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .gallery-lightbox-image {
+        max-height: calc(92vh - 70px);
+        max-width: calc(92vw - 20px);
+    }
+
     .gallery-page {
         min-height: 0;
         padding: 0 20px 60px;

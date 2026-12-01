@@ -35,15 +35,14 @@
                 <a href="index.html">HOME</a>
                 <a href="about.html">ABOUT</a>
                 <a href="services.html">MENU</a>
-                <a class="active" href="gallery.html">GALLERY</a>
+                <a class="active" href="gallery.html" aria-current="page">GALLERY</a>
                 <a href="contact.html">CONTACT</a>
             </nav>
 
             <!-- Sidebar Menu Button -->
             <div class="nav-icon">
-                <details class="site-sidebar">
-                    <summary aria-label="Open sidebar"><i class="bi bi-list"></i></summary>
-                    <nav class="sidebar-menu" aria-label="Sidebar navigation">
+                <button class="site-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+                    <nav class="sidebar-menu" id="sidebar-menu" aria-label="Sidebar navigation" hidden>
                         <a class="sidebar-logo" href="index.html"><img src="images/nahumlogo.png" alt="Cafe Nahum"></a>
                         <a href="index.html">Home</a>
                         <a href="about.html">About</a>
@@ -61,7 +60,6 @@
                             <p>© 2026 Café Nahum</p>
                         </div>
                     </nav>
-                </details>
             </div>
 
     </header>
@@ -80,40 +78,58 @@
         <!-- Gallery Grid Section -->
         <section class="gallery-grid" aria-label="Cafe Nahum gallery">
             <figure class="gallery-card gallery-card-room">
-               <img src="images/nahumpic (1).png" alt="Cafe Nahum interior">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Cafe Nahum interior">
+                    <img src="images/nahumpic (1).png" alt="Cafe Nahum interior">
+                </button>
                 <figcaption>Good coffee<br>brings people together.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--portrait">
-               <img src="images/nahumpic (2).png" alt="Fresh brownies at Cafe Nahum">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Fresh brownies at Cafe Nahum">
+                    <img src="images/nahumpic (2).png" alt="Fresh brownies at Cafe Nahum">
+                </button>
                 <figcaption>Fresh bakes,<br>always.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--portrait">
-               <img src="images/nahumpic (3).png" alt="Cafe Nahum counter details and warm lighting">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Cafe Nahum counter details and warm lighting">
+                    <img src="images/nahumpic (3).png" alt="Cafe Nahum counter details and warm lighting">
+                </button>
                 <figcaption>Small details,<br>made with care.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--portrait">
-               <img src="images/nahumpic (4).webp" alt="Chocolate chip cookies at Cafe Nahum">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Chocolate chip cookies at Cafe Nahum">
+                    <img src="images/nahumpic (4).webp" alt="Chocolate chip cookies at Cafe Nahum">
+                </button>
                 <figcaption>Baked with<br>care.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--portrait">
                 <!-- User-provided coffee photo replaces the previous single-cup image. -->
-               <img src="images/nahumpic (5).webp" alt="Two freshly made coffees at Cafe Nahum">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Two freshly made coffees at Cafe Nahum">
+                    <img src="images/nahumpic (5).webp" alt="Two freshly made coffees at Cafe Nahum">
+                </button>
                 <figcaption>Same table,<br>different stories.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--portrait">
-               <img src="images/nahumpic (6).webp" alt="Cafe Nahum sign at night">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Cafe Nahum sign at night">
+                    <img src="images/nahumpic (6).webp" alt="Cafe Nahum sign at night">
+                </button>
                 <figcaption>Find us,<br>stay awhile.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--portrait gallery-card--natural">
-               <img src="images/nahumpic (7).png" alt="Warm Cafe Nahum interior">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Warm Cafe Nahum interior">
+                    <img src="images/nahumpic (7).png" alt="Warm Cafe Nahum interior">
+                </button>
                 <figcaption>A warm space<br>to stay awhile.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--natural">
-               <img src="images/nahumpic (8).png" alt="Cafe Nahum exterior at night">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Cafe Nahum exterior at night">
+                    <img src="images/nahumpic (8).png" alt="Cafe Nahum exterior at night">
+                </button>
                 <figcaption>A cozy corner<br>after dark.</figcaption>
             </figure>
             <figure class="gallery-card gallery-card--portrait gallery-card--natural">
-               <img src="images/nahumpic (9).png" alt="Jo's Corner with books and a framed portrait at Cafe Nahum">
+                <button class="gallery-image-trigger" type="button" aria-label="View larger image: Jo's Corner with books and a framed portrait at Cafe Nahum">
+                    <img src="images/nahumpic (9).png" alt="Jo's Corner with books and a framed portrait at Cafe Nahum">
+                </button>
                 <figcaption>Jo's Corner,<br>built with love.</figcaption>
             </figure>
         </section>
@@ -138,6 +154,7 @@
             <p>© 2026 Cafe Nahum. All Rights Reserved.</p>
         </div>
     </footer>
+    <script src="js/main.js" defer></script>
 
 </body>
 
