@@ -18,6 +18,7 @@
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
 </head>
 
 <body>
@@ -48,7 +49,7 @@
                         <a href="about.html">About</a>
                         <a href="services.html">Menu</a>
                         <a href="gallery.html">Gallery</a>
-                        <a href="contact.html">Contact</a>
+                        <a href="contact.html" aria-current="page">Contact</a>
                         <div class="sidebar-bottom">
                             <p>18 Commission Civil Street<br>Iloilo City</p>
                             <p>cakesbybenz@gmail.com</p>
@@ -64,51 +65,60 @@
 
     </header>
 
-    <main class="contact-page">
-        <img class="contact-botanical contact-botanical-left" src="images/Background-design (1).png" alt="" aria-hidden="true">
+    <main class="contact-page container">
         <img class="contact-botanical contact-botanical-right" src="images/Background-design (2).png" alt="" aria-hidden="true">
 
+        <!-- Heading with a photo of the cafe sign -->
         <section class="contact-heading">
-            <p class="contact-small-title">LET'S STAY IN TOUCH</p>
-            <h1>CONTACT US</h1>
-            <p class="contact-subtitle">We'd love to hear from you.</p>
+            <div class="contact-heading-copy">
+                <p class="eyebrow">Let's stay in touch</p>
+                <h1>CONTACT US</h1>
+                <p class="contact-subtitle">We'd love to hear from you.</p>
+                <!-- Filled in by js/hours.js using the visitor's clock -->
+                <p class="open-status" id="open-status" aria-live="polite">Mon - Fri 10:00 AM - 2:00 AM</p>
+            </div>
+            <figure class="sign-photo">
+                <img src="images/nahumpic (6).webp" alt="The glowing Cafe Nahum cup sign at night">
+                <figcaption>look for the glowing cup sign</figcaption>
+            </figure>
+        </section>
+
+        <!-- Map and opening hours, pinned like a board -->
+        <section class="visit-board" aria-label="Cafe Nahum location and opening hours">
+            <div class="map-frame">
+                <iframe src="https://www.google.com/maps?q=18+Commission+Civil+St,+Iloilo+City&amp;output=embed" title="Map showing Cafe Nahum at 18 Commission Civil Street, Iloilo City" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <aside class="hours-box">
+                <h2>Opening hours</h2>
+                <p data-days="1,2,3,4,5"><span>Mon - Fri</span><strong>10:00 AM - 2:00 AM</strong></p>
+                <p data-days="6"><span>Saturday</span><strong>10:00 AM - 12:00 AM</strong></p>
+                <p data-days="0"><span>Sunday</span><strong>2:00 PM - 12:00 AM</strong></p>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=18+Commission+Civil+St,+Iloilo+City" target="_blank" rel="noopener noreferrer" class="map-directions-btn">
+                    <i class="bi bi-map-fill" aria-hidden="true"></i> Get directions
+                </a>
+            </aside>
         </section>
 
         <section class="contact-content">
             <div class="contact-details">
                 <!-- Contact Information Section -->
-                <h2>FIND CAFE NAHUM</h2>
-                <p><i class="bi bi-geo-alt-fill"></i>18 Commission Civil Street,<br>Barangay Marcelo H. del Pilar,<br>Iloilo City</p>
-                <p><i class="bi bi-envelope-fill"></i>cakesbybenz@gmail.com</p>
+                <h2>Find Café Nahum</h2>
+                <p><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>18 Commission Civil Street,<br>Barangay Marcelo H. del Pilar,<br>Iloilo City</p>
+                <p><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:cakesbybenz@gmail.com">cakesbybenz@gmail.com</a></p>
 
-                <!-- Opening Hours and Real Google Maps Directions Link -->
-                <aside class="contact-side">
-                    <section class="hours-box">
-                        <h2><i class="bi bi-clock"></i> OPENING HOURS</h2>
-                        <p><span>Mon - Fri</span><strong>10:00 AM - 2:00 AM</strong></p>
-                        <p><span>Saturday</span><strong>10:00 AM - 12:00 AM</strong></p>
-                        <p><span>Sunday</span><strong>2:00 PM - 12:00 AM</strong></p>
-                    </section>
-
-                    <section class="map-link-box" aria-label="Cafe Nahum location map directions">
-                        <a href="https://www.google.com/maps/dir/?api=1&destination=18+Commission+Civil+St,+Iloilo+City" target="_blank" rel="noopener noreferrer" class="map-directions-btn">
-                            <i class="bi bi-map-fill"></i> Get Directions on Google Maps
-                        </a>
-                    </section>
-                </aside>
-
-                <h2 class="follow-title">FOLLOW US</h2>
+                <h2 class="follow-title">Follow us</h2>
                 <div class="social-links">
-                    <a href="https://www.instagram.com/cafenahum_?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="https://www.facebook.com/cafenahumans" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="https://www.tiktok.com/@cafe.nahum?is_from_webapp=1&amp;sender_device=pc" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                    <a href="https://www.instagram.com/cafenahum_?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" aria-label="Instagram"><i class="bi bi-instagram"></i> <span>Instagram</span></a>
+                    <a href="https://www.facebook.com/cafenahumans" aria-label="Facebook"><i class="bi bi-facebook"></i> <span>Facebook</span></a>
+                    <a href="https://www.tiktok.com/@cafe.nahum?is_from_webapp=1&amp;sender_device=pc" aria-label="TikTok"><i class="bi bi-tiktok"></i> <span>TikTok</span></a>
                 </div>
             </div>
 
             <!-- Contact Form Section -->
             <section class="contact-form-section" aria-labelledby="form-title">
                 <div>
-                    <h2 id="form-title">SEND A MESSAGE</h2>
+                    <h2 id="form-title">Send us a note</h2>
                     <p>Tell us how we can make your café visit better.</p>
                     <p class="demo-note"><em>Demonstration only. This form does not send messages.</em></p>
                 </div>
@@ -169,8 +179,8 @@
                     </div>
 
                     <div class="form-buttons">
-                        <button type="submit">SUBMIT</button>
-                        <button type="reset" id="resetBtn">RESET</button>
+                        <button type="submit">Submit</button>
+                        <button type="reset" id="resetBtn">Reset</button>
                     </div>
                 </form>
             </section>
@@ -198,6 +208,8 @@
     </footer>
 
     <!-- External JavaScript Validation Script -->
+    <!-- Opening hours: highlights today and shows if the cafe is open now -->
+    <script src="js/hours.js" defer></script>
     <script src="js/contact.js" defer></script>
     <script src="js/main.js" defer></script>
 </body>

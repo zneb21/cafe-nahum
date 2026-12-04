@@ -22,6 +22,16 @@ if (menuToggle && sidebarMenu) {
             setMenuOpen(false, true);
         }
     });
+
+    // Close the menu when clicking anywhere outside of it
+    document.addEventListener('click', (event) => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        const clickedInside = sidebarMenu.contains(event.target) || menuToggle.contains(event.target);
+
+        if (isOpen && !clickedInside) {
+            setMenuOpen(false);
+        }
+    });
 }
 
 function initializeGalleryLightbox() {
