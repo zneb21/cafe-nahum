@@ -19,6 +19,7 @@
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
 </head>
 
 <body>
@@ -45,7 +46,7 @@
                 <button class="site-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-menu"><i class="bi bi-list" aria-hidden="true"></i></button>
                     <nav class="sidebar-menu" id="sidebar-menu" aria-label="Sidebar navigation" hidden>
                         <a class="sidebar-logo" href="index.html"><img src="images/nahumlogo.png" alt="Cafe Nahum"></a>
-                        <a href="index.html">Home</a>
+                        <a href="index.html" aria-current="page">Home</a>
                         <a href="about.html">About</a>
                         <a href="services.html">Menu</a>
                         <a href="gallery.html">Gallery</a>
@@ -65,41 +66,104 @@
 
     </header>
 
-    <main class="hero">
+    <main class="home">
 
-        <!-- Background Title -->
-        <h1 class="hero-title">NAHUMANS</h1>
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <!-- Background Title -->
+            <p class="hero-title" aria-hidden="true">NAHUMANS</p>
 
-        <!-- Background IMage designs -->
-        <img class="hero-botanical hero-botanical-left" src="images/Background-design (1).png" alt="" aria-hidden="true">
-        <img class="hero-botanical hero-botanical-right" src="images/Background-design (2).png" alt="" aria-hidden="true">
-        <div class="content-position">
-            <div class="content">
-                <!-- Coffee Cup Image -->
-                <div class="coffee-cup">
-                    <img src="images/coffeecup.png" alt="Coffee Cup" >
+            <!-- Background Image design -->
+            <img class="hero-botanical" src="images/Background-design (2).png" alt="" aria-hidden="true">
+
+            <!-- Left Content -->
+            <div class="hero-left">
+                <h1 id="hero-heading">Your cozy corner, every day.</h1>
+            </div>
+
+            <!-- Coffee Cup Image -->
+            <div class="coffee-cup">
+                <img src="images/coffeecup.png" alt="Café Nahum coffee cup">
+            </div>
+
+            <!-- Right Content -->
+            <div class="hero-right">
+                <p>Café Nahum creates warm, inspiring spaces where community, creativity, and quality coffee come together.</p>
+                <div class="hero-buttons">
+                    <a href="services.html" class="btn">View Our Menu</a>
+                    <a href="contact.html" class="text-link">Visit us</a>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Left Contentz -->
-        <div class="hero-left">
-            <p>
-                CAFE NAHUM CREATES WARM, INSPIRING SPACES
-                WHERE COMMUNITY, CREATIVITY, AND QUALITY
-                COFFEE COME TOGETHER.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="contact.html" class="visit-button">VISIT US</a>
-                <a href="services.html" class="menu-button">VIEW OUR MENU</a>
+        <!-- Menu Preview Section -->
+        <section class="container preview" aria-labelledby="preview-title">
+            <div class="preview-copy">
+                <p class="eyebrow">The menu</p>
+                <h2 id="preview-title">Coffee, matcha, fruit teas and milk drinks.</h2>
+                <p>33 drinks in five series, each made in 16oz and 22oz. Add oat or almond milk, an extra shot, or a Biscoff biscuit on the side.</p>
+                <a href="services.html" class="btn">See the Full Menu</a>
             </div>
-        </div>
 
-        <!-- Right Content -->
-        <div class="hero-right">
-            <h2>YOUR COZY CORNER,<br>EVERY DAY.</h2>
-        </div>
+            <!-- Pinned drink photos -->
+            <div class="pinboard">
+                <figure class="pin pin-1">
+                    <img src="images/drink (2).jpg" alt="Iced matcha latte">
+                    <figcaption>Matcha Latte <span>₱119</span></figcaption>
+                </figure>
+                <figure class="pin pin-2">
+                    <img src="images/drink (3).jpg" alt="Biscoff and chocolate iced drinks">
+                    <figcaption>Biscoff <span>₱139</span></figcaption>
+                </figure>
+                <figure class="pin pin-3">
+                    <img src="images/drink (4).jpg" alt="Lemon blue ocean iced tea">
+                    <figcaption>Lemon Blue Ocean <span>₱119</span></figcaption>
+                </figure>
+                <figure class="pin pin-4">
+                    <img src="images/drink (1).jpg" alt="Strawberry milk drink">
+                    <figcaption>Strawberry Milk <span>₱119</span></figcaption>
+                </figure>
+                <p class="note pinboard-note">16oz prices</p>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="container story" aria-labelledby="story-title">
+            <figure class="story-photo">
+                <img src="images/nahumpic (9).png" alt="Jo's Corner with books and a framed portrait">
+                <figcaption class="note">Jo's Corner</figcaption>
+            </figure>
+            <div class="story-copy">
+                <p class="eyebrow">Our story</p>
+                <h2 id="story-title">Made in memory of Jo.</h2>
+                <p>Café Nahum is an independent coffee shop in Jaro, created as a tribute to the founder's late father, Jo. Nahum means comfort and a stone of help, and the café is a place where coffee, books, and quiet moments come together.</p>
+                <a href="about.html" class="text-link">Read our story</a>
+            </div>
+        </section>
+
+        <!-- Visit Us Section -->
+        <section class="container visit" aria-labelledby="visit-title">
+            <div class="visit-copy">
+                <p class="eyebrow">Visit us</p>
+                <h2 id="visit-title">18 Commission Civil Street</h2>
+                <p>Barangay Marcelo H. del Pilar, Iloilo City</p>
+                <div class="visit-actions">
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=18+Commission+Civil+St,+Iloilo+City" target="_blank" rel="noopener noreferrer" class="btn"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Get Directions</a>
+                    <a href="contact.html" class="text-link">Contact us</a>
+                </div>
+            </div>
+
+            <!-- Opening hours pinned like a paper note -->
+            <div class="hours-note">
+                <h3>Opening hours</h3>
+                <dl>
+                    <div><dt>Mon - Fri</dt><dd>10:00 AM - 2:00 AM</dd></div>
+                    <div><dt>Saturday</dt><dd>10:00 AM - 12:00 AM</dd></div>
+                    <div><dt>Sunday</dt><dd>2:00 PM - 12:00 AM</dd></div>
+                </dl>
+                <p class="note">open till 2 AM on weekdays!</p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer Part -->

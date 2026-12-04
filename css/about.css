@@ -1,103 +1,101 @@
-/* About page */
+/* ==========================================================
+   About page
+   ========================================================== */
 .about-page {
-    width: 90%;
-    max-width: 1180px;
-    margin: 0 auto 70px;
-    color: #241b12;
+    overflow-x: clip;
+    padding-top: var(--space-4);
 }
 
+/* ---------- Intro: title + text + photo ---------- */
 .about-intro {
+    align-items: center;
     display: grid;
-    grid-template-columns: 38% 1fr;
-    gap: 60px;
-    min-height: 520px;
+    gap: var(--space-8);
+    grid-template-columns: 5fr 7fr;
     position: relative;
 }
 
 .about-copy {
-    align-self: center;
     position: relative;
     z-index: 2;
 }
 
-.eyebrow,
-.about-lead {
-    color: #89330A;
-    font-size: 0.88rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    margin: 0;
+.about-copy .eyebrow {
+    margin-bottom: var(--space-2);
 }
 
 .about-copy h1 {
-    color: #89330A;
-    font-size: 8rem;
-    line-height: 0.85;
-    margin: 16px 0 12px -8px;
+    font-size: clamp(4.5rem, 9vw, 7.5rem);
+    margin: 0 0 var(--space-2) -4px;
 }
 
+.about-lead {
+    color: var(--rust);
+    font-size: var(--fs-md);
+    font-weight: 600;
+    margin: 0 0 var(--space-3);
+}
+
+/* Old decorative brush line is not needed any more */
 .brush-line {
-    background: #D0680F;
-    border-radius: 50%;
-    display: block;
-    height: 5px;
-    margin: 16px 0 22px;
-    transform: rotate(-4deg);
-    width: 74px;
+    display: none;
 }
 
 .about-text {
-    font-size: 0.9rem;
-    line-height: 1.65;
-    max-width: 315px;
+    margin: 0;
+    max-width: 420px;
 }
 
+/* Handwritten note */
 .about-note {
-    color: #D0680F;
+    color: var(--orange);
     font-family: 'Gorditas', 'Poppins', sans-serif;
-    font-size: 1.35rem;
-    line-height: 1.15;
-    margin: 34px 0 0 35px;
-    transform: rotate(-5deg);
+    font-size: var(--fs-md);
+    line-height: 1.2;
+    margin: var(--space-4) 0 0 var(--space-4);
+    rotate: -4deg;
+    width: fit-content;
 }
 
 .about-note em {
-    font-size: 1.05rem;
+    font-size: 1rem;
 }
 
 .about-photo {
-    align-self: center;
+    background: var(--paper);
+    box-shadow: var(--shadow);
     margin: 0;
+    padding: 12px 12px 16px;
     position: relative;
-    transform: rotate(-2deg);
+    rotate: -2deg;
     z-index: 2;
 }
 
+/* Orange outline frame behind the photo */
 .about-photo::after {
-    border: 2px solid #D0680F;
+    border: 2px solid var(--orange);
+    bottom: -14px;
     content: '';
+    left: 14px;
     position: absolute;
-    top: 12px;
-    right: -10px;
-    bottom: -10px;
-    left: 12px;
-    transform: rotate(3deg);
+    right: -14px;
+    rotate: 3deg;
+    top: 14px;
     z-index: -1;
 }
 
 .about-photo img {
+    aspect-ratio: 4 / 3;
     display: block;
-    height: 385px;
     object-fit: cover;
-    object-position: center;
     width: 100%;
 }
 
 .about-photo figcaption {
-    color: #89330A;
-    font-size: 0.78rem;
+    color: var(--rust);
+    font-size: var(--fs-xs);
     font-style: italic;
-    margin-top: 12px;
+    margin-top: 10px;
     text-align: right;
 }
 
@@ -106,201 +104,178 @@
     opacity: 0.2;
     pointer-events: none;
     position: absolute;
-    z-index: -1;
+    z-index: 0;
 }
 
 .about-leaf-top {
-    left: 36%;
-    top: 120px;
+    left: 34%;
+    top: -30px;
     transform: rotate(-22deg);
     width: 190px;
 }
 
-.about-leaf-bottom {
-    bottom: -65px;
-    left: -90px;
-    transform: rotate(20deg);
-    width: 250px;
-}
-
+/* ---------- Mission and vision: two big statements ---------- */
 .purpose {
-    border-bottom: 1px solid rgba(137, 51, 10, 0.25);
-    border-top: 1px solid rgba(137, 51, 10, 0.25);
     display: grid;
+    gap: var(--space-8);
     grid-template-columns: 1fr 1fr;
-    margin: 34px 0 42px;
-}
-
-.purpose-card {
-    padding: 30px 38px 32px 0;
-}
-
-.purpose-card + .purpose-card {
-    border-left: 1px solid rgba(137, 51, 10, 0.25);
-    padding-left: 38px;
+    padding: var(--space-12) 0 var(--space-8);
 }
 
 .purpose-label {
-    color: #D0680F;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    margin: 0 0 12px;
+    color: var(--orange-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin: 0 0 var(--space-2);
 }
 
 .purpose-card h2 {
-    color: #89330A;
-    font-size: 1.8rem;
-    line-height: 1.12;
-    margin: 0 0 15px;
-    max-width: 330px;
+    font-size: var(--fs-lg);
+    margin: 0 0 var(--space-2);
+    max-width: 440px;
 }
 
 .purpose-card > p:last-child {
-    font-size: 0.82rem;
-    line-height: 1.65;
     margin: 0;
-    max-width: 410px;
+    max-width: 460px;
 }
 
-.purpose-card-featured h2 {
-    color: #241b12;
-}
-
+/* ---------- Values ---------- */
 .values {
-    align-items: start;
-    border-top: 1px solid rgba(137, 51, 10, 0.25);
+    border-top: 1px solid var(--line);
     display: grid;
-    gap: 40px;
-    grid-template-columns: 190px 1fr;
-    padding-top: 32px;
+    gap: var(--space-6);
+    grid-template-columns: 3fr 9fr;
+    padding-top: var(--space-6);
 }
 
 .values h2 {
-    color: #89330A;
-    font-size: 1.45rem;
+    font-size: var(--fs-lg);
     margin: 0;
-}
-
-.values .brush-line {
-    margin: 10px 0 0;
-    width: 55px;
 }
 
 .value-list {
     display: grid;
+    gap: var(--space-4);
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
 }
 
-.value {
-    border-left: 1px solid rgba(137, 51, 10, 0.25);
-    padding-left: 22px;
-    text-align: center;
-}
-
+/* Small outlined icons instead of solid circles */
 .value-icon {
     align-items: center;
-    background: #D0680F;
+    border: 1.5px solid var(--orange);
     border-radius: 50%;
-    color: #FFF8E3;
+    color: var(--orange);
     display: flex;
-    font-size: 1.45rem;
-    height: 56px;
+    font-size: 1.1rem;
+    height: 44px;
     justify-content: center;
-    margin: 0 auto 12px;
-    width: 56px;
+    margin: 0 0 var(--space-2);
+    transition: background-color 250ms ease, color 250ms ease;
+    width: 44px;
 }
 
 .value h3 {
-    color: #89330A;
-    font-size: 0.9rem;
-    margin: 0 0 6px;
+    font-size: var(--fs-sm);
+    letter-spacing: 0.02em;
+    margin: 0 0 4px;
 }
 
 .value p {
-    font-size: 0.72rem;
-    line-height: 1.45;
+    font-size: var(--fs-xs);
+    line-height: 1.55;
     margin: 0;
 }
 
+/* ==========================================================
+   About page animations
+   ========================================================== */
+
+/* The orange outline frame slides into place behind the photo */
+@keyframes frameIn {
+    from {
+        opacity: 0;
+        translate: -14px -14px;
+    }
+}
+
+/* The handwritten note "writes" itself from left to right */
+@keyframes writeIn {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.about-copy {
+    animation: fadeUp 700ms var(--ease-out) both;
+}
+
+.about-photo {
+    animation: fadeUp 800ms var(--ease-out) 120ms both;
+}
+
+.about-photo::after {
+    animation: frameIn 700ms var(--ease-out) 600ms both;
+}
+
+.about-note {
+    animation: writeIn 1000ms ease-in-out 800ms both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .value:hover .value-icon {
+        background: var(--orange);
+        color: var(--paper);
+    }
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
 @media (max-width: 900px) {
-    .about-page {
-        width: 90%;
-        max-width: 680px;
-    }
-
     .about-intro {
-        gap: 30px;
-        grid-template-columns: 50% 50%;
+        gap: var(--space-6);
+        grid-template-columns: 1fr;
     }
 
-    .about-photo img {
-        height: 330px;
+    .about-photo {
+        margin: 0 14px 0 0;
+    }
+
+    .purpose {
+        gap: var(--space-6);
+        grid-template-columns: 1fr;
+        padding-top: var(--space-8);
     }
 
     .values {
         grid-template-columns: 1fr;
     }
 
-    .purpose-card {
-        padding-right: 24px;
-    }
-
-    .purpose-card + .purpose-card {
-        padding-left: 24px;
-    }
-}
-
-@media (max-width: 620px) {
-    .about-page {
-        width: 90%;
-    }
-
-    .about-intro {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .about-copy h1 {
-        font-size: 5rem;
-    }
-
-    .about-photo {
-        width: calc(100% - 12px);
-    }
-
-    .about-photo img {
-        height: 270px;
-    }
-
-    .purpose {
-        grid-template-columns: 1fr;
-    }
-
-    .purpose-card,
-    .purpose-card + .purpose-card {
-        padding: 25px 0;
-    }
-
-    .purpose-card + .purpose-card {
-        border-left: 0;
-        border-top: 1px solid rgba(137, 51, 10, 0.25);
+    .value-list {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .about-leaf-top {
         left: auto;
-        right: -50px;
-        top: 120px;
+        right: 0;
         width: 150px;
     }
+}
 
-    .value-list {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 30px;
+@media (prefers-reduced-motion: reduce) {
+    @keyframes frameIn {
+        from {
+            opacity: 0;
+        }
     }
 
-    .value:nth-child(3) {
-        border-left: 0;
+    .about-note {
+        animation: fadeIn 800ms ease 600ms both;
     }
 }

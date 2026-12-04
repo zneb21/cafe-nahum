@@ -1,111 +1,106 @@
-/* Gallery page */
+/* ==========================================================
+   Gallery page
+   ========================================================== */
 .gallery-page {
-    background: #f8ebd3;
-    min-height: 820px;
-    overflow: hidden;
-    padding: 0 3.2vw 72px;
+    overflow-x: clip;
+    padding-top: var(--space-4);
     position: relative;
 }
 
+/* ---------- Heading ---------- */
 .gallery-heading {
-    margin: 8px auto 0;
-    max-width: 1300px;
-    padding-bottom: 90px;
+    padding-bottom: var(--space-8);
     position: relative;
     z-index: 2;
 }
 
 .gallery-kicker {
-    color: #a84b16;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    margin: 0 0 4px 10px;
+    color: var(--orange-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    margin: 0 0 var(--space-2);
     text-transform: uppercase;
 }
 
+.gallery-title-row {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+}
+
 .gallery-heading h1 {
-    color: #8d300c;
-    font-size: clamp(5.3rem, 14vw, 12.8rem);
-    letter-spacing: 0.01em;
-    line-height: 0.78;
+    font-size: clamp(4rem, 12vw, 10rem);
     margin: 0;
-    max-width: 850px;
+}
+
+/* Handwritten note beside the title */
+.gallery-note-wrap {
+    padding-bottom: var(--space-2);
+    rotate: -5deg;
 }
 
 .gallery-note {
-    color: #a84b16;
-    font-family: 'Cubano', sans-serif;
-    font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-    line-height: 1.15;
+    color: var(--orange);
+    font-family: 'Gorditas', 'Poppins', sans-serif;
+    font-size: var(--fs-md);
+    line-height: 1.2;
     margin: 0;
-    position: absolute;
-    left: 62%;
-    top: 116px;
-    transform: rotate(-5deg);
 }
 
 .gallery-brush {
-    background: #a84b16;
-    display: block;
-    height: 5px;
-    margin: 0;
-    position: absolute;
-    left: 62%;
-    top: 220px;
-    transform: rotate(-7deg);
-    width: 115px;
+    display: none;
+}
+
+.gallery-hint {
+    font-size: var(--fs-xs);
+    margin: var(--space-3) 0 0;
+    opacity: 0.75;
+}
+
+.gallery-hint i {
+    color: var(--orange-text);
+    margin-right: 4px;
 }
 
 .gallery-botanical {
     mix-blend-mode: multiply;
-    opacity: 0.25;
+    opacity: 0.2;
     pointer-events: none;
     position: absolute;
+    right: 0;
+    top: -20px;
+    transform: rotate(18deg);
+    width: 220px;
     z-index: 0;
 }
 
-.gallery-botanical-top {
-    right: -34px;
-    top: -50px;
-    transform: rotate(18deg);
-    width: 240px;
-}
-
-.gallery-botanical-bottom {
-    bottom: 15px;
-    left: -70px;
-    transform: rotate(-22deg);
-    width: 250px;
-}
-
-/* Masonry columns let each source image keep its own proportions. */
+/* ---------- Photos (masonry columns keep each photo's shape) ---------- */
 .gallery-grid {
     column-count: 3;
-    column-gap: 22px;
-    margin: 0 auto;
-    max-width: 1300px;
+    column-gap: var(--space-6);
     position: relative;
     z-index: 1;
 }
 
 .gallery-card {
-    background: #fff8e7;
+    background: var(--paper);
+    box-shadow: var(--shadow);
     break-inside: avoid;
-    box-shadow: 0 5px 9px rgba(91, 47, 18, 0.2);
     display: inline-block;
-    margin: 0 0 22px;
-    padding: 8px;
-    position: relative;
+    margin: 0 0 var(--space-6);
+    padding: 10px 10px 14px;
     width: 100%;
 }
 
-.gallery-card img {
-    display: block;
-    height: auto;
-    max-width: 100%;
-    object-fit: contain;
-    width: 100%;
+/* Only two tilt angles */
+.gallery-card:nth-child(odd) {
+    rotate: -1.5deg;
+}
+
+.gallery-card:nth-child(even) {
+    rotate: 1.5deg;
 }
 
 .gallery-image-trigger {
@@ -113,65 +108,31 @@
     border: 0;
     cursor: zoom-in;
     display: block;
+    overflow: hidden;
     padding: 0;
     width: 100%;
 }
 
-.gallery-image-trigger:focus-visible {
-    border-radius: 2px;
-    outline: 3px solid #89330A;
-    outline-offset: 3px;
-}
-
-.gallery-card--portrait img {
-    background: #eadab8;
-    object-fit: contain;
-}
-
-.gallery-card--natural img {
+.gallery-card img {
+    display: block;
     height: auto;
-    object-fit: contain;
+    width: 100%;
 }
 
+/* Plain handwritten caption under each photo */
 .gallery-card figcaption {
-    background: #e8cf91;
-    box-sizing: border-box;
-    color: #68401c;
-    font-family: 'Cubano', sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.2;
-    margin: 8px 6px 0;
-    padding: 10px 14px;
-    position: static;
-    width: auto;
-    transform: rotate(-2deg);
+    color: var(--rust);
+    font-family: 'Gorditas', 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    padding: 12px 6px 0;
 }
 
-.gallery-card-room {
-    transform: rotate(-2deg);
-}
-
-.gallery-card-room figcaption {
-    transform: rotate(-4deg);
-}
-
-/*Mga kiwi angle ka pictures*/
-.gallery-card:nth-child(2) { transform: rotate(1.5deg); }
-.gallery-card:nth-child(3) { transform: rotate(-1deg); }
-.gallery-card:nth-child(4) { transform: rotate(1deg); }
-.gallery-card:nth-child(5) { transform: rotate(-1.5deg); }
-.gallery-card:nth-child(6) { transform: rotate(1.5deg); }
-.gallery-card:nth-child(7) { transform: rotate(-1deg); }
-.gallery-card:nth-child(8) { transform: rotate(1.2deg); }
-.gallery-card:nth-child(9) { transform: rotate(-1.2deg); }
-
-/* Larger gallery view */
+/* ---------- Larger view (created by js/main.js) ---------- */
 .gallery-lightbox {
-    background: #F8EBD3;
+    background: var(--paper);
     border: 0;
-    border-radius: 12px;
     box-shadow: 0 12px 40px rgba(36, 27, 18, 0.35);
-    box-sizing: border-box;
     max-height: 94vh;
     max-width: 94vw;
     padding: 14px;
@@ -184,27 +145,23 @@
 }
 
 .gallery-lightbox::backdrop {
-    background: rgba(24, 18, 12, 0.78);
+    background: rgba(24, 18, 12, 0.8);
 }
 
 .gallery-lightbox-close {
     align-self: flex-end;
-    background: #89330A;
+    background: var(--rust);
     border: 0;
     border-radius: 999px;
-    color: #F8EBD3;
+    color: var(--cream);
     cursor: pointer;
-    font: 600 0.95rem 'Poppins', sans-serif;
-    padding: 9px 18px;
+    font: 600 var(--fs-xs) 'Poppins', sans-serif;
+    padding: 9px 20px;
+    transition: background-color 200ms ease;
 }
 
 .gallery-lightbox-close:hover {
-    background: #D0680F;
-}
-
-.gallery-lightbox-close:focus-visible {
-    outline: 3px solid #D0680F;
-    outline-offset: 3px;
+    background: var(--orange);
 }
 
 .gallery-lightbox-image {
@@ -216,25 +173,76 @@
     width: auto;
 }
 
+/* ==========================================================
+   Gallery page animations
+   ========================================================== */
+
+/* Lightbox opens by growing slightly from the center */
+@keyframes lightboxIn {
+    from {
+        opacity: 0;
+        scale: 0.94;
+    }
+}
+
+.gallery-heading {
+    animation: fadeUp 700ms var(--ease-out) both;
+}
+
+.gallery-lightbox[open] {
+    animation: lightboxIn 260ms var(--ease-out);
+}
+
+.gallery-lightbox[open]::backdrop {
+    animation: fadeIn 260ms ease;
+}
+
+/* Photo cards straighten and lift a little on hover */
+.gallery-card {
+    transition: rotate 300ms var(--ease-out), translate 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .gallery-card:hover {
+        rotate: 0deg;
+        translate: 0 -4px;
+    }
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
 @media (max-width: 900px) {
-    .gallery-heading h1 {
-        font-size: clamp(4.8rem, 15vw, 8rem);
-    }
-
-    .gallery-note,
-    .gallery-brush {
-        left: 60%;
-    }
-
     .gallery-grid {
         column-count: 2;
-        column-gap: 18px;
+        column-gap: var(--space-4);
+    }
+
+    .gallery-card {
+        margin-bottom: var(--space-4);
     }
 }
 
 @media (max-width: 620px) {
+    .gallery-heading {
+        padding-bottom: var(--space-6);
+    }
+
+    .gallery-botanical {
+        opacity: 0.14;
+        width: 150px;
+    }
+
+    .gallery-grid {
+        column-count: 1;
+    }
+
+    .gallery-card {
+        margin: 0 6px var(--space-4);
+        width: calc(100% - 12px);
+    }
+
     .gallery-lightbox {
-        border-radius: 8px;
         padding: 10px;
     }
 
@@ -242,45 +250,12 @@
         max-height: calc(92vh - 70px);
         max-width: calc(92vw - 20px);
     }
+}
 
-    .gallery-page {
-        min-height: 0;
-        padding: 0 20px 60px;
-    }
-
-    .gallery-heading {
-        margin-top: 26px;
-    }
-
-    .gallery-kicker {
-        font-size: 0.78rem;
-    }
-
-    .gallery-heading h1 {
-        font-size: clamp(3.8rem, 19vw, 6rem);
-    }
-
-    .gallery-note,
-    .gallery-brush {
-        left: 52%;
-    }
-
-    .gallery-note {
-        font-size: 0.95rem;
-        position: static;
-    }
-
-    .gallery-card figcaption {
-        font-size: 0.9rem;
-    }
-
-    .gallery-brush {
-        position: static;
-        margin-bottom: 34px;
-        width: 80px;
-    }
-
-    .gallery-grid {
-        column-count: 1;
+@media (prefers-reduced-motion: reduce) {
+    @keyframes lightboxIn {
+        from {
+            opacity: 0;
+        }
     }
 }
