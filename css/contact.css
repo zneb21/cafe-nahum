@@ -432,9 +432,10 @@
 }
 
 /* ---------- Validation feedback (used by js/contact.js) ---------- */
+/* Error text under a field. It only takes up space when it has a message. */
 .error-msg {
     color: #B00020;
-    display: none;
+    display: block;
     font-size: 0.8rem;
     font-weight: 500;
     margin-top: 6px;
@@ -502,6 +503,10 @@
 .form-message.success,
 .form-message.error {
     animation: fadeUp 300ms var(--ease-out);
+}
+
+.error-msg:empty {
+    display: none;
 }
 
 .error-msg {

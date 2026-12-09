@@ -123,19 +123,21 @@
                     <p class="demo-note"><em>Demonstration only. This form does not send messages.</em></p>
                 </div>
 
-                <!-- Form Success/Error Banner -->
-                <div id="form-message" class="form-message" style="display: none;" aria-live="polite"></div>
+                <!-- Success or error box. The outer div is always on the page so screen readers announce changes. -->
+                <div role="status">
+                    <p id="form-message" class="form-message" hidden></p>
+                </div>
 
                 <form class="contact-form" id="contactForm" novalidate>
                     <div class="form-row">
                         <div class="form-field">
                             <label for="first-name">First Name *</label>
-                            <input type="text" id="first-name" name="first-name">
+                            <input type="text" id="first-name" name="first-name" autocomplete="given-name" aria-describedby="first-name-error">
                             <span class="error-msg" id="first-name-error"></span>
                         </div>
                         <div class="form-field">
                             <label for="last-name">Last Name *</label>
-                            <input type="text" id="last-name" name="last-name">
+                            <input type="text" id="last-name" name="last-name" autocomplete="family-name" aria-describedby="last-name-error">
                             <span class="error-msg" id="last-name-error"></span>
                         </div>
                     </div>
@@ -143,12 +145,12 @@
                     <div class="form-row">
                         <div class="form-field">
                             <label for="email">Email *</label>
-                            <input type="email" id="email" name="email">
+                            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
                             <span class="error-msg" id="email-error"></span>
                         </div>
                         <div class="form-field">
                             <label for="phone">Phone</label>
-                            <input type="tel" id="phone" name="phone">
+                            <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error">
                             <span class="error-msg" id="phone-error"></span>
                         </div>
                     </div>
@@ -161,7 +163,7 @@
                         </div>
                         <div class="form-field">
                             <label for="inquiry-type">Inquiry Type *</label>
-                            <select id="inquiry-type" name="inquiry-type">
+                            <select id="inquiry-type" name="inquiry-type" aria-describedby="inquiry-type-error">
                                 <option value="">Select inquiry type</option>
                                 <option value="general">General question</option>
                                 <option value="reservation">Reservation</option>
@@ -174,7 +176,7 @@
 
                     <div class="form-full">
                         <label for="message">Message *</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Write your message here"></textarea>
+                        <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
                         <span class="error-msg" id="message-error"></span>
                     </div>
 
