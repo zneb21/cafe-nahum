@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const items = document.querySelectorAll(
         '.pin, .story-photo, .story-copy, .visit-copy, .hours-note, ' +
         '.menu-section, .menu-extras, .gallery-card, .purpose-card, .value, ' +
-        '.about-photo, .hours-box, .map-frame, .social-links a, .contact-form-section'
+        '.about-photo, .hours-box, .map-frame, .contact-form-section'
     );
 
     // This watcher tells us when an item scrolls onto the screen
