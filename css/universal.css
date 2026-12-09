@@ -76,6 +76,14 @@ img {
     max-width: 100%;
 }
 
+/* Buttons and form fields use the page font, not the browser's default Arial */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
 a {
     color: inherit;
     text-decoration: none;
