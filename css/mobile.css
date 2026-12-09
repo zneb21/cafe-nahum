@@ -751,3 +751,24 @@
         padding-top: 80px;
     }
 }
+
+
+/* ==========================================================
+   PART 3: ANIMATIONS FOR PHONES AND TABLETS
+   Only for people who have not turned off motion on their device.
+   ========================================================== */
+@media (max-width: 1024px) and (prefers-reduced-motion: no-preference) {
+
+    /* Scroll reveal (js/reveal.js adds these classes).
+       The item starts a little lower and invisible, then slides up. */
+    .reveal {
+        opacity: 0;
+        translate: 0 16px;
+        transition: opacity 400ms ease-out, translate 400ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
