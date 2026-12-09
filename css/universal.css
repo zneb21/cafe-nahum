@@ -3,7 +3,7 @@
    even without internet or if an outside font website is down)
    ========================================================== */
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Cubano';
     font-style: normal;
     font-weight: 400;
@@ -11,7 +11,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Poppins';
     font-style: normal;
     font-weight: 300;
@@ -19,7 +19,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Poppins';
     font-style: normal;
     font-weight: 400;
@@ -27,7 +27,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Poppins';
     font-style: italic;
     font-weight: 400;
@@ -35,7 +35,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Poppins';
     font-style: normal;
     font-weight: 500;
@@ -43,7 +43,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Poppins';
     font-style: normal;
     font-weight: 600;
@@ -51,7 +51,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Poppins';
     font-style: normal;
     font-weight: 700;
@@ -59,7 +59,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Gorditas';
     font-style: normal;
     font-weight: 400;
@@ -67,7 +67,7 @@
 }
 
 @font-face {
-    font-display: swap;
+    font-display: fallback;
     font-family: 'Gorditas';
     font-style: normal;
     font-weight: 700;
