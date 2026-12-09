@@ -145,7 +145,7 @@ h3 {
 
 /* Handwritten note (one per page) */
 .note {
-    color: var(--orange);
+    color: var(--orange-text); /* darker orange so the note is easy to read */
     font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: var(--fs-md);
     line-height: 1.2;
