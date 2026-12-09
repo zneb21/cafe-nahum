@@ -391,3 +391,63 @@
         padding: 7px 14px;
     }
 }
+
+
+/* ==========================================================
+   Full menu (drinks and food from the cafe's Instagram menu)
+   ========================================================== */
+
+/* Each category has 1 to 4 price columns (for example Iced 16oz, Iced 12oz, Hot 12oz) */
+.menu-section.cols-1 .menu-heading,
+.menu-section.cols-1 .menu-list li {
+    grid-template-columns: 1fr 64px;
+}
+
+.menu-section.cols-2 .menu-heading,
+.menu-section.cols-2 .menu-list li {
+    grid-template-columns: 1fr 64px 64px;
+}
+
+.menu-section.cols-3 .menu-heading,
+.menu-section.cols-3 .menu-list li {
+    grid-template-columns: 1fr 56px 56px 56px;
+}
+
+.menu-section.cols-4 .menu-heading,
+.menu-section.cols-4 .menu-list li {
+    grid-template-columns: 1fr 50px 50px 50px 50px;
+}
+
+/* Sections without a photo, or with many columns, use the full width */
+.menu-section.no-photo .menu-list,
+.menu-section.no-photo .menu-heading,
+.menu-section.cols-3 .menu-list,
+.menu-section.cols-3 .menu-heading {
+    padding-right: 0;
+}
+
+/* The photo of a 3-column section sits under its list instead of beside it */
+.menu-section.cols-3 .menu-photo {
+    display: block;
+    margin: 16px 0 0 auto;
+    position: static;
+}
+
+.menu-list li b {
+    font-variant-numeric: tabular-nums;
+}
+
+/* "Coming soon" tag next to items the cafe has not started selling yet */
+.soon {
+    background: var(--rust);
+    border-radius: 999px;
+    color: var(--paper);
+    display: inline-block;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 600;
+    margin-left: 6px;
+    padding: 1px 8px;
+    vertical-align: middle;
+    white-space: nowrap;
+}

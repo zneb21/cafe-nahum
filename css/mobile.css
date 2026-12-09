@@ -595,6 +595,34 @@
         padding: 10px 0;
     }
 
+    /* Narrower price columns so up to 4 prices fit on a phone */
+    .menu-section.cols-1 .menu-heading,
+    .menu-section.cols-1 .menu-list li {
+        grid-template-columns: 1fr 52px;
+    }
+
+    .menu-section.cols-2 .menu-heading,
+    .menu-section.cols-2 .menu-list li {
+        grid-template-columns: 1fr 48px 48px;
+    }
+
+    .menu-section.cols-3 .menu-heading,
+    .menu-section.cols-3 .menu-list li {
+        gap: 6px;
+        grid-template-columns: 1fr 40px 40px 40px;
+    }
+
+    .menu-section.cols-4 .menu-heading,
+    .menu-section.cols-4 .menu-list li {
+        gap: 4px;
+        grid-template-columns: 1fr 34px 34px 34px 34px;
+    }
+
+    .menu-heading {
+        font-size: 0.8125rem;
+        line-height: 1.2;
+    }
+
     /* Photos are hidden on the phone chalkboard to keep it short */
     .menu-photo {
         display: none;
