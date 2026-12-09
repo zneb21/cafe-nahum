@@ -35,7 +35,7 @@
 
 .gallery-note {
     color: #a84b16;
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: clamp(1.25rem, 2.2vw, 1.85rem);
     line-height: 1.15;
     margin: 0;
@@ -152,7 +152,7 @@
     background: #e8cf91;
     box-sizing: border-box;
     color: #68401c;
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: 0.95rem;
     line-height: 1.2;
     margin: 8px 6px 0;
@@ -300,7 +300,7 @@
 .gallery-lightbox-caption,
 .gallery-lightbox-counter {
     color: #68401c;
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     margin: 0;
     transition: opacity 160ms ease;
 }

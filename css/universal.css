@@ -84,7 +84,7 @@ a {
 /* Cubano for every heading, as on the original site; Poppins for body text */
 h1 {
     color: var(--rust);
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 0.9;
@@ -93,7 +93,7 @@ h1 {
 h2,
 h3 {
     color: var(--rust);
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-weight: 400;
     letter-spacing: 0;
     line-height: 1.2;
@@ -121,7 +121,7 @@ h3 {
 /* Handwritten note (one per page) */
 .note {
     color: var(--orange);
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: var(--fs-md);
     line-height: 1.2;
     rotate: -4deg;
@@ -369,7 +369,7 @@ body.menu-open {
     border-bottom: 1px solid var(--line);
     color: var(--text);
     display: block;
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: var(--fs-md);
     font-weight: 400;
     padding: 14px 0;

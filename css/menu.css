@@ -295,7 +295,7 @@
 
 /* Section headings keep the original display font */
 .menu-section h2 {
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-weight: 400;
 }
 

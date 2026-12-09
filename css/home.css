@@ -19,7 +19,7 @@
 /* Giant brand word behind the cup */
 .hero-title {
     color: var(--rust);
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: clamp(3rem, 14.5vw, 13.5rem);
     left: 0;
     letter-spacing: -0.01em;
@@ -160,7 +160,7 @@
 .pin figcaption {
     color: var(--rust);
     display: flex;
-    font-family: 'Cubano', sans-serif;
+    font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: 1rem;
     justify-content: space-between;
     padding: 10px 4px 0;
