@@ -132,8 +132,13 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid var(--orange);
+    outline: 3px solid var(--rust);
     outline-offset: 3px;
+}
+
+/* On the dark footer the focus ring is cream so it stays easy to see */
+.footer a:focus-visible {
+    outline-color: var(--cream);
 }
 
 /* ---------- Buttons: one solid button per screen ---------- */
@@ -465,7 +470,9 @@ body.menu-open {
 
 .footer-nav a {
     color: var(--cream);
+    display: inline-block;
     font-size: 0.8rem;
+    padding: 6px 0;
     font-weight: 500;
     letter-spacing: 0.06em;
     transition: opacity 200ms ease;
@@ -483,8 +490,10 @@ body.menu-open {
 
 .footer-social a {
     color: var(--cream);
+    display: inline-block;
     font-size: 1.25rem;
     line-height: 1;
+    padding: 6px;
     transition: opacity 200ms ease;
 }
 

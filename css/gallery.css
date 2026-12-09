@@ -229,7 +229,7 @@
 }
 
 .gallery-lightbox-close:focus-visible {
-    outline: 3px solid #D0680F;
+    outline: 3px solid #89330A;
     outline-offset: 3px;
 }
 
@@ -260,7 +260,7 @@
 
 .gallery-lightbox-nav:focus-visible,
 .gallery-lightbox-close:focus-visible {
-    outline: 3px solid #D0680F;
+    outline: 3px solid #89330A;
     outline-offset: 3px;
 }
 
