@@ -771,4 +771,29 @@
         opacity: 1;
         translate: 0 0;
     }
+
+    /* Tap feedback: buttons shrink a tiny bit while you press them */
+    .btn,
+    .filter-btn,
+    .social-links a,
+    .map-directions-btn,
+    .site-menu-toggle {
+        transition: scale 150ms ease-out, background-color 200ms ease, color 200ms ease;
+    }
+
+    .btn:active,
+    .filter-btn:active,
+    .social-links a:active,
+    .map-directions-btn:active,
+    .site-menu-toggle:active {
+        scale: 0.96;
+    }
+}
+
+/* Polaroids lift a little under a real mouse (not on touch screens) */
+@media (max-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .pin.is-visible:hover,
+    .gallery-card.is-visible:hover {
+        translate: 0 -4px;
+    }
 }
