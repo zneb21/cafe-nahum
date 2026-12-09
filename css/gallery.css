@@ -399,3 +399,15 @@
         column-count: 1;
     }
 }
+
+/* Hint under the gallery heading */
+.gallery-hint {
+    font-size: var(--fs-xs);
+    margin: var(--space-3) 0 0;
+    opacity: 0.75;
+}
+
+.gallery-hint i {
+    color: var(--orange-text);
+    margin-right: 4px;
+}
