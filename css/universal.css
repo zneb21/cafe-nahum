@@ -76,6 +76,23 @@ img {
     max-width: 100%;
 }
 
+/* "Skip to content" link: hidden above the page until you press Tab */
+.skip-link {
+    background: var(--rust);
+    border-radius: 0 0 8px 8px;
+    color: var(--cream);
+    font-weight: 600;
+    left: 16px;
+    padding: 12px 18px;
+    position: absolute;
+    top: -60px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
 /* Buttons and form fields use the page font, not the browser's default Arial */
 button,
 input,
