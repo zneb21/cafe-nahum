@@ -67,7 +67,8 @@
 }
 
 .open-status.is-open::before {
-    animation: pulse 2s ease-in-out infinite;
+    /* The dot pulses twice, then stops, so nothing keeps moving on the page */
+    animation: pulse 2s ease-in-out 2;
     background: var(--olive);
 }
 

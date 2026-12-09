@@ -339,7 +339,8 @@
 }
 
 .coffee-cup img {
-    animation: cupFloat 4.5s ease-in-out 1.2s infinite alternate;
+    /* The cup floats up and back down twice (about 5 seconds), then stays still */
+    animation: cupFloat 2.5s ease-in-out 1.2s 2 alternate;
 }
 
 .hero-left,
