@@ -1,12 +1,10 @@
-# Cafe Nahum Website
+# Café Nahum Website
 
-This is a 5-page static website project for CCS 222 - Web Design and Development. The group chose Cafe Nahum, a local coffee shop in Iloilo City.
+A 5-page website for **Café Nahum**, a coffee shop in Jaro, Iloilo City. Made by our group for the CCS 222 Web Design and Development final project.
 
-## About the Business
+**Live website:** https://cafenahum.vercel.app/
 
-Cafe Nahum is a coffee shop that offers coffee drinks, non-coffee drinks, matcha, and fruit tea. One listed branch is located at 18 Commission Civil Street, Barangay Marcelo H. del Pilar, Iloilo City.
-
-The group checked online listings before choosing the business. Cafe Nahum was found on Foodpanda, Facebook, and Instagram, but no separate official website was found. The Foodpanda listing and social media pages are only used as business references.
+The site is built from scratch with **HTML5, CSS3 and plain (vanilla) JavaScript**. It uses no frameworks, no CSS libraries, no jQuery and no database. It is hosted on **Vercel** as a static website.
 
 ## Group Members
 
@@ -16,89 +14,107 @@ The group checked online listings before choosing the business. Cafe Nahum was f
 4. Nico Campania
 5. Kurt Macahilig
 
-## Website Pages
+## About the Business
 
-1. **Home** - Introduces Cafe Nahum and links to the other pages.
-2. **About Us** - Gives background information about the coffee shop.
-3. **Products / Services** - Shows the drinks and other products offered.
-4. **Gallery** - Shows pictures related to the coffee shop and its products.
-5. **Contact Us** - Includes a contact and inquiry form.
+Café Nahum is an independent coffee shop at 18 Commission Civil Street, Barangay Marcelo H. del Pilar, Jaro, Iloilo City. It was made as a tribute to the founder's late father, Jojo. The name comes from Nahum, which means comfort, and the café lives by Papa's life verse, Nahum 1:7. Its logo says it best: *beans, bakes, books*.
+
+It serves coffee, matcha, fruit teas and milk drinks, and is open:
+
+| Day | Hours |
+|---|---|
+| Monday to Friday | 10:00 AM to 2:00 AM |
+| Saturday | 10:00 AM to 12:00 AM |
+| Sunday | 2:00 PM to 2:00 AM |
+
+**Why it needs a website:** Café Nahum only had Instagram, Facebook, TikTok and a Foodpanda listing. Its menu, prices and hours were spread across social media posts. This website puts the menu, hours, location, photos and a contact form in one place that is easy to open on a phone.
+
+**Target audience:** students and young workers looking for a quiet place to study or work, coffee drinkers in Jaro and Iloilo City, and friends or groups looking for a cozy café.
+
+## Pages
+
+| Page | File | What it shows |
+|---|---|---|
+| Home | `index.html` | The brand, a short welcome, a peek at the drinks, the café's story and its address and hours |
+| About | `about.html` | The story behind the café, Papa's life verse, the mission, vision and values |
+| Menu | `services.html` | Every drink with 16oz and 22oz prices, filter buttons, add-ons and a link to the contact page |
+| Gallery | `gallery.html` | Nine photos of the café, its drinks and bakes, with a larger view when you tap one |
+| Contact | `contact.html` | Opening hours with an "open now" note, a map and directions link, social links and an inquiry form |
+
+## JavaScript Features
+
+All scripts are in the `js/` folder and are written in plain JavaScript.
+
+| Feature | File | What it does |
+|---|---|---|
+| Menu button (mobile navigation) | `js/main.js` | Opens and closes the side menu. Works with the mouse and keyboard, closes with Escape, keeps keyboard focus inside the menu while it is open. |
+| Gallery lightbox | `js/main.js` | Tap or click a photo to see it larger, with previous and next buttons, arrow keys and swipe. |
+| Menu filter | `js/menu.js` | Buttons show only Coffee, Matcha, Fruit Tea or Milk Drinks, and a line of text says how many drinks are shown. |
+| Form validation | `js/contact.js` | Checks the name, email, phone, inquiry type and message. Shows an error under each wrong field and moves the cursor to the first one. **This is a demonstration only: the form does not send any message.** |
+| Open now note | `js/hours.js` | Uses the visitor's clock to show "Open now" or "Closed now" and highlights today's opening hours. |
+| Scroll reveal | `js/reveal.js` | On phones and tablets, cards and photos gently slide into view the first time you scroll to them. |
 
 ## Design
 
-The group used a warm coffee-inspired design with simple navigation. The colors, images, and layout are meant to make the website feel cozy and welcoming.
+- **Colours:** warm cream paper, rust brown, sand and tan, with an olive accent, taken from the café's logo and cup.
+- **Fonts:** Cubano for headings, Poppins for normal text and Gorditas for the handwritten-style notes.
+- **Look:** a "paper café" feel with polaroid photos held by tape, sticky notes, a chalkboard menu on phones and tablets, and a torn-paper footer.
+- **Three layouts:**
+  - **Laptop / PC** (wider than 1024px): the full design with the big "NAHUMANS" word and the coffee cup in front of it.
+  - **Tablet** (621px to 1024px): two-column layout.
+  - **Phone** (620px and below): one column, big buttons, swipe rows and a full-screen menu.
+- **Accessibility:** every photo has alt text, every form field has a label, there is a visible focus ring for keyboard users, a "Skip to content" link, and animations turn off for people who choose "reduce motion" on their device.
 
-The website is made with HTML and CSS only. It is a static website and does not use a database.
+## Folder Structure
 
-## Main Features
+```
+cafe-nahum/
+├── index.html        Home page
+├── about.html        About page
+├── services.html     Menu page
+├── gallery.html      Gallery page
+├── contact.html      Contact page
+├── css/
+│   ├── universal.css Shared styles: colours, fonts, header, menu, footer
+│   ├── home.css      Home page
+│   ├── about.css     About page
+│   ├── menu.css      Menu page
+│   ├── gallery.css   Gallery page
+│   ├── contact.css   Contact page
+│   ├── mobile.css    Phone layout and the paper look for phones and tablets
+│   └── tablet.css    Tablet layout
+├── js/
+│   ├── main.js       Menu button and gallery lightbox
+│   ├── menu.js       Menu filter buttons
+│   ├── contact.js    Contact form validation
+│   ├── hours.js      "Open now" note
+│   └── reveal.js     Scroll reveal on phones and tablets
+└── images/           Photos, logo and decorations (lowercase file names, compressed)
+```
 
-- **Shared navigation:** Every page includes the Cafe Nahum logo, navigation links, sidebar menu, and footer.
-- **Collapsible sidebar:** The menu button uses HTML `<details>` and `<summary>` elements. Clicking the three-line icon opens the sidebar, and clicking it again closes the sidebar.
-- **Responsive layout:** CSS media queries adjust the navigation, footer, gallery, forms, and page layouts for smaller screens.
-- **Gallery:** The gallery uses a CSS column layout to display nine cafe-related images with captions.
-- **Contact form:** The form demonstrates text, email, telephone, password, number, date, time, radio, checkbox, select, textarea, file-upload, submit, and reset controls. It is for demonstration only and does not send data.
+## How to Run It
 
-## CSS Structure
+No installation is needed.
 
-The styles are separated to keep the project easier to understand and edit.
+1. Download or clone this repository.
+2. Open `index.html` in a web browser.
 
-| CSS File | Purpose |
-|---|---|
-| `css/universal.css` | Shared body, headings, header, navigation, sidebar, footer, and shared mobile styles |
-| `css/home.css` | Home-page hero section, coffee cup, decorations, and buttons |
-| `css/about.css` | About-page text, image, mission, vision, and values |
-| `css/menu.css` | Menu layout, product sections, prices, and product images |
-| `css/gallery.css` | Gallery heading, image cards, captions, and responsive grid |
-| `css/contact.css` | Contact details, hours, map design, and inquiry form |
+The live version is on Vercel and updates every time we push to the `main` branch.
 
-Each HTML page loads `universal.css` first and then its own page stylesheet. This lets the shared design stay consistent while keeping page-specific code separate.
+## Testing
 
-## Why the Group Chose Cafe Nahum
+We tested every page on the live site and on our computers:
 
-The group chose Cafe Nahum because it is a local coffee shop in Iloilo. It has different drinks and products that can be presented well on a website.
+- All pages, links, images and fonts load.
+- No sideways scrolling or overlapping at 320px, 360px, 768px, 1024px and 1280px wide.
+- The menu button, gallery lightbox, menu filter, contact form and open-now note all work.
+- Keyboard only: every link and button can be reached with Tab and shows a focus ring.
+- Text colours were checked for contrast (at least 4.5 to 1 for normal text).
 
-The group also wanted to help make the cafe's information easier for customers to find online.
+## Credits
 
-## Target Audience
+- **Business information, photos and menu:** Café Nahum's own [Instagram](https://www.instagram.com/cafenahum_), [Facebook](https://www.facebook.com/cafenahumans), [TikTok](https://www.tiktok.com/@cafe.nahum) and [Foodpanda listing](https://www.foodpanda.ph/restaurant/ryet/cafe-nahum-commission-civil-street). Opening hours are from the café's Instagram post.
+- **Fonts:** [Poppins](https://fonts.google.com/specimen/Poppins) and [Gorditas](https://fonts.google.com/specimen/Gorditas) from Google Fonts; Cubano from [CDNFonts](https://www.cdnfonts.com/cubano.font).
+- **Icons:** [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT license). We use only the icon font, not the Bootstrap framework.
+- **AI assistance:** We used Claude (an AI assistant by Anthropic) to help review the website against the project requirements, plan improvements, suggest fixes and explain code. The group reviewed every change and can explain how the HTML, CSS and JavaScript work.
 
-The target audience includes coffee drinkers, students, workers, local customers, and people looking for a place to buy drinks or relax.
-
-## Problems the Website Solves
-
-The website gives customers one place to see the cafe's products, pictures, basic business information, and contact form.
-
-It can also help new customers learn about Cafe Nahum before visiting or ordering.
-
-## Group Reflection
-
-The group is most proud of the overall website layout and the way the pages are connected through the navigation menu.
-
-The most difficult part was planning the page content and making the design look consistent on all five pages. The group also had to make sure the contact form included the required HTML input types.
-
-## Files
-
-| File or Folder | Description |
-|---|---|
-| `index.html` | Home page |
-| `about.html` | About Us page |
-| `services.html` | Products / Menu page |
-| `gallery.html` | Gallery page |
-| `contact.html` | Contact Us page |
-| `css/universal.css` | Shared website styles |
-| `css/home.css` | Home page styles |
-| `css/about.css` | About page styles |
-| `css/menu.css` | Menu page styles |
-| `css/gallery.css` | Gallery page styles |
-| `css/contact.css` | Contact page styles |
-| `images/` | Website images |
-
-## References
-
-- [Cafe Nahum Foodpanda Listing](https://www.foodpanda.ph/restaurant/ryet/cafe-nahum-commission-civil-street)
-- [Cafe Nahum Facebook page](https://www.facebook.com/cafenahumans)
-- [Cafe Nahum Instagram page](https://www.instagram.com/cafenahum_)
-- [Cafe Nahum TikTok page](https://www.tiktok.com/@cafe.nahum)
-
-The Facebook and Instagram pages can be used to check the cafe's latest posts, products, announcements, and other business information.
-
-The information in this README is for the class project and may change if the business updates its menu, location, or contact details.
+The business information on this website is for a class project and may change if the café updates its menu, prices, hours or contact details.
