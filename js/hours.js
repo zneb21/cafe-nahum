@@ -9,9 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!status || rows.length === 0) return;
 
     // Opening hours for each day (0 = Sunday ... 6 = Saturday), in 24-hour time.
-    // 26 means 2:00 AM the next day (the cafe closes after midnight on weekdays).
+    // 26 means 2:00 AM the next day (the cafe closes after midnight).
+    // Hours come from the cafe's own Instagram post.
     const hours = {
-        0: [14, 24],
+        0: [14, 26],
         1: [10, 26],
         2: [10, 26],
         3: [10, 26],
