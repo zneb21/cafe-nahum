@@ -56,12 +56,12 @@ All scripts are in the `js/` folder and are written in plain JavaScript.
 ## Design
 
 - **Colours:** warm cream paper, rust brown, sand and tan, with an olive accent, taken from the café's logo and cup.
-- **Fonts:** Cubano for headings, Poppins for normal text and Gorditas for the handwritten-style notes.
+- **Fonts:** Cubano for headings, Poppins for normal text and Gorditas for the handwritten-style notes. The font files are saved in the `fonts/` folder, so they load even without the outside font websites.
 - **Look:** a "paper café" feel with polaroid photos held by tape, sticky notes, a chalkboard menu on phones and tablets, and a torn-paper footer.
 - **Three layouts:**
   - **Laptop / PC** (wider than 1024px): the full design with the big "NAHUMANS" word and the coffee cup in front of it.
   - **Tablet** (621px to 1024px): two-column layout.
-  - **Phone** (620px and below): one column, big buttons, swipe rows and a full-screen menu.
+  - **Phone** (620px and below): one column, big buttons, swipe rows, a full-screen menu and a tab bar at the bottom of the screen with every page one tap away.
 - **Accessibility:** every photo has alt text, every form field has a label, there is a visible focus ring for keyboard users, a "Skip to content" link, and animations turn off for people who choose "reduce motion" on their device.
 
 ## Folder Structure
@@ -88,8 +88,14 @@ cafe-nahum/
 │   ├── contact.js    Contact form validation
 │   ├── hours.js      "Open now" note
 │   └── reveal.js     Scroll reveal on phones and tablets
-└── images/           Photos, logo and decorations (lowercase file names, compressed)
+├── fonts/            Cubano, Poppins and Gorditas font files
+├── images/           Photos, logo and decorations (lowercase file names, compressed)
+└── docs/
+    ├── cafe-nahum-documentation.pdf   Project documentation
+    └── screenshots/                   Laptop and phone screenshots of every page
 ```
+
+**Project documentation:** [docs/cafe-nahum-documentation.pdf](docs/cafe-nahum-documentation.pdf)
 
 ## How to Run It
 
@@ -113,7 +119,7 @@ We tested every page on the live site and on our computers:
 ## Credits
 
 - **Business information, photos and menu:** Café Nahum's own [Instagram](https://www.instagram.com/cafenahum_), [Facebook](https://www.facebook.com/cafenahumans), [TikTok](https://www.tiktok.com/@cafe.nahum) and [Foodpanda listing](https://www.foodpanda.ph/restaurant/ryet/cafe-nahum-commission-civil-street). Opening hours are from the café's Instagram post.
-- **Fonts:** [Poppins](https://fonts.google.com/specimen/Poppins) and [Gorditas](https://fonts.google.com/specimen/Gorditas) from Google Fonts; Cubano from [CDNFonts](https://www.cdnfonts.com/cubano.font).
+- **Fonts:** [Poppins](https://fonts.google.com/specimen/Poppins) and [Gorditas](https://fonts.google.com/specimen/Gorditas) from Google Fonts (SIL Open Font License); Cubano from [CDNFonts](https://www.cdnfonts.com/cubano.font). The files are kept in the `fonts/` folder.
 - **Icons:** [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT license). We use only the icon font, not the Bootstrap framework.
 - **AI assistance:** We used Claude (an AI assistant by Anthropic) to help review the website against the project requirements, plan improvements, suggest fixes and explain code. The group reviewed every change and can explain how the HTML, CSS and JavaScript work.
 
