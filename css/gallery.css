@@ -26,7 +26,7 @@
 
 .gallery-heading h1 {
     color: #8d300c;
-    font-size: clamp(5.3rem, 14vw, 12.8rem);
+    font-size: var(--title-size);
     letter-spacing: 0.01em;
     line-height: 0.78;
     margin: 0;
@@ -40,8 +40,9 @@
     line-height: 1.15;
     margin: 0;
     position: absolute;
-    left: 62%;
-    top: 116px;
+    /* Sits just after the word GALLERY, which is about 4 title-sizes wide */
+    left: calc(var(--title-size) * 4 + 24px);
+    top: calc(var(--title-size) * 0.45);
     transform: rotate(-5deg);
 }
 
@@ -344,14 +345,6 @@
 }
 
 @media (max-width: 900px) {
-    .gallery-heading h1 {
-        font-size: clamp(4.8rem, 15vw, 8rem);
-    }
-
-    .gallery-note {
-        left: 60%;
-    }
-
     .gallery-grid {
         column-count: 2;
         column-gap: 18px;
@@ -375,14 +368,6 @@
 
     .gallery-kicker {
         font-size: 0.78rem;
-    }
-
-    .gallery-heading h1 {
-        font-size: clamp(3.8rem, 19vw, 6rem);
-    }
-
-    .gallery-note {
-        left: 52%;
     }
 
     .gallery-note {

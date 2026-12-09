@@ -102,6 +102,7 @@
     --fs-md: 1.25rem;
     --fs-lg: 1.75rem;
     --fs-xl: 2.75rem;
+    --title-size: 6.5rem; /* big page titles: ABOUT, OUR MENU, GALLERY, CONTACT US */
     --fs-2xl: 4.5rem;
 
     /* Spacing scale (8px steps) */
@@ -123,6 +124,19 @@
     /* Animation timing */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Page titles get smaller on tablets and phones, the same on every page */
+@media (max-width: 1024px) {
+    :root {
+        --title-size: 4.5rem;
+    }
+}
+
+@media (max-width: 620px) {
+    :root {
+        --title-size: 3.25rem;
+    }
 }
 
 *,

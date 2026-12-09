@@ -60,7 +60,7 @@
 
 .menu-intro h1 {
     color: var(--rust-dark);
-    font-size: 3.8rem;
+    font-size: var(--title-size);
     line-height: 0.95;
     margin: 0 0 14px;
 }
@@ -251,10 +251,6 @@
         padding: 34px 22px 0;
     }
 
-    .menu-intro h1 {
-        font-size: 2.8rem;
-    }
-
     .menu-section h2 {
         font-size: 1rem;
         max-width: 100%;
@@ -429,7 +425,7 @@
 
 .menu-cta h2 {
     color: var(--rust-dark);
-    font-size: 1.4rem;
+    font-size: var(--fs-lg);
     margin: 0 0 4px;
 }
 
