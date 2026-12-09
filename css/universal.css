@@ -21,7 +21,6 @@ h1, h2, h3 {
     justify-content: space-between;
     position: relative;
     padding: 25px 45px;
-    z-index: 10;
 }
 
 .logo img {
@@ -29,6 +28,7 @@ h1, h2, h3 {
 }
 
 .main-nav {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -38,6 +38,8 @@ h1, h2, h3 {
 }
 
 .main-nav a {
+    position: relative;
+    transition: color 180ms ease, background-color 180ms ease;
     color: #883008;
     font-size: 0.8rem;
     font-weight: 600;
@@ -46,19 +48,38 @@ h1, h2, h3 {
     border-radius: 999px;
 }
 
-.main-nav a.active {
+.main-nav a.active,
+.main-nav a[aria-current="page"] {
     background: #89330A;
     color: #F8EBD3;
 }
 
-.main-nav a:hover {
-    background: #89330A;
-    color: #F8EBD3;
+.main-nav a::after {
+    background: currentColor;
+    bottom: 6px;
+    content: "";
+    height: 2px;
+    left: 20px;
+    position: absolute;
+    right: 20px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
 }
 
-.main-nav:hover a.active:not(:hover) {
+.main-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.main-nav a:hover:not([aria-current="page"]) {
     background: transparent;
-    color: #89330A;
+    color: #883008;
+}
+
+.main-nav a:focus-visible,
+.sidebar-menu a:focus-visible {
+    outline: 3px solid #D0680F;
+    outline-offset: 3px;
 }
 
 .nav-icon {
@@ -68,12 +89,12 @@ h1, h2, h3 {
     width: 210px;
 }
 
-.nav-icon a {
+.nav-icon > a {
     color: #D0680F;
     font-size: 1.7rem;
 }
 
-.nav-icon a:hover {
+.nav-icon > a:hover {
     background: #89330A;
     color: #F8EBD3;
     border-radius: 999px;
@@ -109,19 +130,43 @@ h1, h2, h3 {
     display: none !important;
 }
 
+.sidebar-backdrop[hidden] { display: none !important; }
+
+.sidebar-backdrop {
+    background: rgba(24, 18, 12, 0.48);
+    inset: 0;
+    opacity: 0;
+    position: fixed;
+    transition: opacity 200ms ease;
+    z-index: 19;
+}
+
+.sidebar-backdrop.is-open { opacity: 1; }
+
+body.menu-open { overflow: hidden; }
+
 .sidebar-menu {
     background: #F8EBD3;
     box-shadow: -8px 0 24px rgba(69, 31, 10, 0.16);
     box-sizing: border-box;
     height: 100vh;
+    height: 100dvh;
     right: 0;
     display: flex;
     flex-direction: column;
     padding: 35px 28px 24px;
     position: fixed;
     top: 0;
+    transform: translateX(100%);
+    transition: transform 200ms ease;
     width: 270px;
     z-index: 20;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.sidebar-menu.is-open {
+    transform: translateX(0);
 }
 
 .sidebar-logo {
@@ -141,12 +186,38 @@ h1, h2, h3 {
     font-size: 1.6rem;
     line-height: 1.4;
     padding: 5px 0;
+    position: relative;
 }
 
-.sidebar-menu a:hover {
+.sidebar-menu a[aria-current="page"] {
+    background: #89330A;
+    border-radius: 999px;
+    color: #F8EBD3;
+    padding-left: 12px;
+}
+
+.sidebar-menu > a:not(.sidebar-logo) {
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+    transition: color 180ms ease, text-decoration-color 180ms ease, text-underline-offset 180ms ease;
+}
+
+.sidebar-menu > a:not(.sidebar-logo):hover {
     background: transparent;
-    border-radius: 0;
     color: #89330A;
+}
+
+.sidebar-menu > a[aria-current="page"]:hover {
+    background: #89330A;
+    border-radius: 999px;
+    color: #F8EBD3;
+}
+
+.sidebar-menu > a:not(.sidebar-logo):is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.15em;
 }
 
 .sidebar-bottom {
@@ -255,7 +326,7 @@ h1, h2, h3 {
 }
 
 /* Keep the header navigation on its own row while the viewport is narrow. */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
     .header {
         flex-wrap: wrap;
         padding: 20px 28px;
@@ -340,5 +411,14 @@ h1, h2, h3 {
     .footer-nav a,
     .footer p {
         font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
