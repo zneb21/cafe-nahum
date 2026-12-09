@@ -1,11 +1,11 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('contactForm');
     const formMessage = document.getElementById('form-message');
     const resetBtn = document.getElementById('resetBtn');
 
     if (!form) return;
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', function(e) {
         e.preventDefault();
         let isValid = true;
 
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    resetBtn.addEventListener('click', function () {
+    resetBtn.addEventListener('click', function() {
         clearErrors();
         formMessage.style.display = 'none';
         formMessage.className = 'form-message';
