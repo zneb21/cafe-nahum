@@ -344,6 +344,49 @@
         width: 44px;
     }
 
+    /* ---------- Bottom tab bar: every page is one tap away ---------- */
+    .bottom-nav {
+        background-color: var(--paper);
+        border-top: 2px dashed var(--sand);
+        bottom: 0;
+        box-shadow: 0 -4px 14px rgba(59, 36, 20, 0.12);
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        left: 0;
+        padding: 6px 4px 8px;
+        position: fixed;
+        right: 0;
+        z-index: 24;
+    }
+
+    .bottom-nav a {
+        align-items: center;
+        border-radius: 12px;
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        gap: 2px;
+        justify-content: center;
+        min-height: 52px;
+    }
+
+    .bottom-nav a i {
+        font-size: 1.3rem;
+    }
+
+    /* The page you are on is highlighted with a strip of tape */
+    .bottom-nav a[aria-current="page"] {
+        background: var(--sand);
+        color: var(--rust);
+    }
+
+    /* Leave room at the bottom so the tab bar never covers the footer */
+    body {
+        padding-bottom: 72px;
+    }
+
     /* Menu sheet covers the whole phone screen */
     .sidebar-menu {
         padding: 80px 20px 32px;

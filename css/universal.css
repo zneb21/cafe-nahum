@@ -93,6 +93,11 @@ img {
     top: 0;
 }
 
+/* The bottom tab bar is only for phones (see css/mobile.css) */
+.bottom-nav {
+    display: none;
+}
+
 /* Buttons and form fields use the page font, not the browser's default Arial */
 button,
 input,
