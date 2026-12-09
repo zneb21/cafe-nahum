@@ -427,7 +427,7 @@ body.menu-open {
    Footer (torn paper)
    ========================================================== */
 .footer {
-    background-image: url('../images/footer-paper.png');
+    background-image: url('../images/footer-paper.webp');
     background-position: center top;
     background-repeat: no-repeat;
     background-size: 100% 100%;
