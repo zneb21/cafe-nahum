@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const menuCards = document.querySelectorAll('.menu-card');
+    const menuCards = document.querySelectorAll('.menu-section');
     const menuStatus = document.getElementById('menu-status');
 
     if (filterButtons.length === 0 || menuCards.length === 0) return;
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function countDrinks(cards) {
         let total = 0;
         cards.forEach(function (card) {
-            total += card.querySelectorAll('tbody tr').length;
+            total += card.querySelectorAll('.menu-list li').length;
         });
         return total;
     }

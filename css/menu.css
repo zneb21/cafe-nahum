@@ -1,66 +1,315 @@
-/* ==========================================================
-   Menu page
-   ========================================================== */
-/* Tan paper panel behind the whole menu, like the original design */
+/* Menu page */
 .services-page {
-    background: #F3DFB8;
-    border-radius: 20px;
-    margin: var(--space-2) auto var(--space-8);
-    max-width: var(--page-width);
-    overflow-x: clip;
-    padding: var(--space-6) clamp(20px, 5vw, 56px);
+    background: #f3dfb8;
+    color: #5d2b16;
+    margin: 10px auto 70px;
+    max-width: 1180px;
+    overflow: hidden;
+    padding: 48px 55px 0;
     position: relative;
-    width: calc(100% - 2 * var(--space-2));
+}
+
+.services-page::before {
+    background: #e6c78d;
+    border-radius: 50%;
+    content: '';
+    height: 300px;
+    left: -130px;
+    opacity: 0.35;
+    position: absolute;
+    top: 160px;
+    width: 300px;
 }
 
 .services-decor {
-    mix-blend-mode: multiply;
-    opacity: 0.2;
+    opacity: 0.25;
     pointer-events: none;
     position: absolute;
-    right: 0;
-    top: -10px;
-    transform: rotate(-18deg);
-    width: 200px;
+    width: 190px;
     z-index: 0;
 }
 
-/* Screen-reader-only text (used for the table captions) */
-.menu-sr-only {
-    clip: rect(0 0 0 0);
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    position: absolute;
-    white-space: nowrap;
-    width: 1px;
+.services-decor-left {
+    bottom: 180px;
+    left: -55px;
+    transform: rotate(20deg);
 }
 
-/* ---------- Intro ---------- */
+.services-decor-right {
+    right: -55px;
+    top: 80px;
+    transform: rotate(-18deg);
+}
+
 .menu-intro {
-    border-bottom: 2px solid var(--orange-text);
-    margin-bottom: var(--space-6);
-    max-width: 640px;
-    padding-bottom: var(--space-4);
+    border-bottom: 2px solid #a7501c;
+    margin-bottom: 36px;
+    max-width: 560px;
+    padding-bottom: 24px;
     position: relative;
     z-index: 1;
 }
 
+.menu-label {
+    color: #a7501c;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin: 0 0 10px;
+}
+
 .menu-intro h1 {
-    font-size: clamp(3rem, 6.5vw, var(--fs-2xl));
-    margin: 0 0 var(--space-2);
+    color: #7e3214;
+    font-size: 3.8rem;
+    line-height: 0.95;
+    margin: 0 0 14px;
 }
 
 .menu-description {
+    font-size: 0.9rem;
+    line-height: 1.6;
     margin: 0;
-    max-width: 440px;
+    max-width: 390px;
+}
+
+.menu-layout {
+    display: grid;
+    gap: 42px;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    z-index: 1;
+}
+
+.menu-section {
+    border-bottom: 1px solid rgba(126, 50, 20, 0.3);
+    margin-bottom: 38px;
+    padding-bottom: 24px;
+    position: relative;
+}
+
+.menu-section h2 {
+    background: #8d3b16;
+    color: #fff5dc;
+    display: inline-block;
+    font-size: 1.25rem;
+    margin: 0 0 13px;
+    padding: 10px 18px;
+    transform: rotate(-1deg);
+}
+
+.menu-section h2 i {
+    font-size: 1.05rem;
+    margin-right: 8px;
+}
+
+.menu-heading,
+.menu-list li {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 56px 56px;
+}
+
+.menu-heading {
+    color: #8d3b16;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: right;
+}
+
+.menu-list {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+}
+
+.menu-list li {
+    border-bottom: 1px dotted rgba(126, 50, 20, 0.55);
+    font-size: 0.82rem;
+    padding: 6px 0;
+}
+
+.menu-list li span {
+    font-weight: 600;
+}
+
+.menu-list li b {
+    font-weight: 500;
+    text-align: right;
+}
+
+.menu-photo {
+    border: 6px solid #fff5dc;
+    box-shadow: 4px 5px 0 rgba(126, 50, 20, 0.2);
+    object-fit: cover;
+    position: absolute;
+    right: 0;
+    transform: rotate(3deg);
+    width: 115px;
+}
+
+.house-photo { bottom: 18px; height: 115px; }
+.matcha-photo { bottom: 20px; height: 120px; transform: rotate(-4deg); }
+.tea-photo { bottom: 20px; height: 120px; }
+.coffee-photo { bottom: 20px; height: 120px; transform: rotate(-3deg); }
+.milk-photo { bottom: 18px; height: 120px; transform: rotate(4deg); }
+
+.menu-column .menu-section:first-child {
+    padding-right: 130px;
+}
+
+.menu-column .menu-section:not(:first-child) {
+    padding-right: 0;
+}
+
+.menu-column .menu-section:not(:first-child) .menu-list,
+.menu-column .menu-section:not(:first-child) .menu-heading {
+    padding-right: 130px;
+}
+
+.menu-extras {
+    background: #8d3b16;
+    color: #fff5dc;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 12px -55px 0;
+    padding: 24px 55px 30px;
+    position: relative;
+}
+
+.menu-extras h3 {
+    font-size: 1rem;
+    margin: 0 0 8px;
+}
+
+.menu-extras h3 i {
+    margin-right: 6px;
+}
+
+.menu-extras p {
+    font-size: 0.75rem;
+    margin: 5px 0;
+}
+
+.menu-extras p b {
+    float: right;
+    font-weight: 500;
+}
+
+.services-footer {
+    margin-top: 0;
+}
+
+.services-footer p {
+    bottom: 20px;
+}
+
+@media (max-width: 900px) {
+    .services-page {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .menu-layout {
+        gap: 10px;
+        grid-template-columns: 1fr;
+    }
+
+    .menu-extras {
+        margin-left: -35px;
+        margin-right: -35px;
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .services-decor {
+        width: 145px;
+    }
+}
+
+@media (max-width: 620px) {
+    .services-page {
+        margin-top: 0;
+        padding: 34px 22px 0;
+    }
+
+    .menu-intro h1 {
+        font-size: 2.8rem;
+    }
+
+    .menu-section h2 {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+
+    .menu-list li {
+        font-size: 0.72rem;
+        gap: 5px;
+        grid-template-columns: 1fr 52px 52px;
+    }
+
+    .menu-heading {
+        gap: 5px;
+        grid-template-columns: 1fr 52px 52px;
+    }
+
+    .menu-column .menu-section:first-child,
+    .menu-column .menu-section:not(:first-child) .menu-list,
+    .menu-column .menu-section:not(:first-child) .menu-heading {
+        padding-right: 105px;
+    }
+
+    .menu-photo {
+        width: 90px;
+    }
+
+    .menu-extras {
+        display: block;
+        margin-left: -22px;
+        margin-right: -22px;
+        padding: 22px;
+    }
+
+    .services-decor {
+        opacity: 0.15;
+        width: 110px;
+    }
+
+    .services-decor-left {
+        bottom: 260px;
+        left: -55px;
+    }
+
+    .services-decor-right {
+        right: -55px;
+        top: 90px;
+    }
+
+    .menu-extras > div {
+        border-bottom: 1px solid rgba(255, 245, 220, 0.35);
+        margin-bottom: 17px;
+        padding-bottom: 14px;
+    }
+
+    .menu-extras > div:last-child {
+        border-bottom: 0;
+        margin-bottom: 0;
+    }
+}
+
+/* ==========================================================
+   Added on top of the original menu design
+   ========================================================== */
+
+/* Section headings keep the original display font */
+.menu-section h2 {
+    font-family: 'Cubano', sans-serif;
+    font-weight: 400;
 }
 
 /* ---------- Filter buttons (controlled by js/menu.js) ---------- */
 .menu-toolbar {
-    border-bottom: 1px solid var(--line);
-    margin-bottom: var(--space-6);
-    padding-bottom: var(--space-3);
+    margin-bottom: 30px;
     position: relative;
     z-index: 1;
 }
@@ -68,296 +317,92 @@
 .menu-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1);
+    gap: 8px;
 }
 
 .filter-btn {
     background: transparent;
-    border: 1.5px solid var(--rust);
+    border: 1.5px solid #8d3b16;
     border-radius: 999px;
-    color: var(--rust);
+    color: #8d3b16;
     cursor: pointer;
     font: inherit;
-    font-size: var(--fs-xs);
+    font-size: 0.82rem;
     font-weight: 600;
-    padding: 9px 20px;
-    transition: background-color 200ms ease, color 200ms ease, scale 160ms var(--ease-out);
+    padding: 8px 18px;
+    transition: background-color 200ms ease, color 200ms ease;
 }
 
 .filter-btn:hover {
-    background: rgba(137, 51, 10, 0.08);
-}
-
-.filter-btn:active {
-    scale: 0.97;
+    background: rgba(141, 59, 22, 0.1);
 }
 
 .filter-btn.active {
-    background: var(--rust);
-    color: var(--cream);
+    background: #8d3b16;
+    color: #fff5dc;
 }
 
 .menu-status {
-    color: var(--orange-text);
-    font-size: var(--fs-xs);
-    margin: var(--space-2) 0 0;
+    color: #a7501c;
+    font-size: 0.82rem;
+    margin: 12px 0 0;
 }
 
-/* ---------- Categories ---------- */
-.menu-grid {
-    align-items: start;
-    display: grid;
-    gap: var(--space-6) var(--space-8);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* A hidden category disappears; a column with nothing left disappears too */
+.menu-section.is-hidden {
+    display: none;
+}
+
+.menu-section.is-showing {
+    animation: fadeUp 400ms ease both;
+}
+
+.menu-column:not(:has(.menu-section:not(.is-hidden))) {
+    display: none;
+}
+
+.menu-layout:has(> .menu-column:not(:has(.menu-section:not(.is-hidden)))) {
+    grid-template-columns: minmax(0, 560px);
+}
+
+/* ---------- Price note and call to action ---------- */
+.menu-price-note {
+    color: #a7501c;
+    font-size: 0.82rem;
+    margin: 0 0 24px;
     position: relative;
     z-index: 1;
 }
 
-/* No boxes: each category is a coloured heading tag, a price table and a small photo */
-.menu-card {
-    --card-accent: #8D3B16;
-    border-bottom: 1px solid rgba(126, 50, 20, 0.3);
-    column-gap: var(--space-3);
-    display: grid;
-    grid-template-areas:
-        "title title"
-        "table photo";
-    grid-template-columns: minmax(0, 1fr) 120px;
-    padding-bottom: var(--space-4);
-}
-
-.menu-card[data-category="matcha"] {
-    --card-accent: var(--olive);
-}
-
-.menu-card[data-category="fruit-tea"] {
-    --card-accent: var(--orange-text);
-}
-
-.menu-card[data-category="milk"] {
-    --card-accent: #9A5B3A;
-}
-
-.menu-card.is-hidden {
-    display: none;
-}
-
-/* Menu filters: cards fade up when they reappear */
-.menu-card.is-showing {
-    animation: fadeUp 400ms var(--ease-out) both;
-}
-
-/* Heading as a coloured tag, like the original menu */
-.menu-card h2 {
-    background: var(--card-accent);
-    color: #FFF5DC;
-    font-size: var(--fs-md);
-    grid-area: title;
-    justify-self: start;
-    margin: 0 0 var(--space-3);
-    padding: 10px 18px;
-    rotate: -1deg;
-}
-
-.menu-card h2 i {
-    font-size: 1rem;
-    margin-right: 8px;
-}
-
-/* Small photo with a cream border and a hard shadow, beside the end of the list */
-.menu-photo {
-    align-self: end;
-    border: 6px solid #FFF5DC;
-    box-shadow: 4px 5px 0 rgba(126, 50, 20, 0.2);
-    grid-area: photo;
-    height: 120px;
-    object-fit: cover;
-    rotate: 3deg;
-    width: 120px;
-}
-
-.menu-card:nth-child(even) .menu-photo {
-    rotate: -3deg;
-}
-
-/* ---------- Price tables ---------- */
-.menu-table {
-    align-self: start;
-    border-collapse: collapse;
-    grid-area: table;
-    width: 100%;
-}
-
-.menu-table thead th {
-    color: var(--card-accent);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    padding: 0 0 var(--space-1);
-    text-align: right;
-    text-transform: uppercase;
-    width: 72px;
-}
-
-.menu-table thead th:first-child {
-    text-align: left;
-    width: auto;
-}
-
-.menu-table tbody tr {
-    transition: background-color 200ms ease;
-}
-
-.menu-table tbody th,
-.menu-table tbody td {
-    border-bottom: 1px dotted rgba(126, 50, 20, 0.55);
-}
-
-.menu-table tbody tr:hover {
-    background: rgba(230, 199, 141, 0.6);
-}
-
-.menu-table td {
-    color: #7E3214;
-    font-weight: 600;
-}
-
-.menu-table tbody th,
-.menu-table td {
-    padding: 10px 0;
-}
-
-.menu-table tbody th {
-    font-weight: 500;
-    text-align: left;
-}
-
-.menu-table td {
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-}
-
-.menu-price-note {
-    color: var(--orange-text);
-    font-size: var(--fs-xs);
-    margin: var(--space-6) 0 0;
-}
-
-/* ---------- Extras: dark brown band like the original menu ---------- */
-.menu-extras {
-    background: #8D3B16;
-    border-radius: 14px;
-    color: #FFF5DC;
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: var(--space-6);
-    padding: var(--space-4);
-}
-
-.menu-extras h3 {
-    color: #FFF5DC;
-    font-size: var(--fs-sm);
-    margin: 0 0 var(--space-1);
-}
-
-.menu-extras p {
-    display: flex;
-    font-size: var(--fs-xs);
-    justify-content: space-between;
-    margin: 6px 0;
-}
-
-.menu-extras p b {
-    font-variant-numeric: tabular-nums;
-    font-weight: 500;
-}
-
-/* ---------- Inquiry call to action ---------- */
 .menu-cta {
     align-items: center;
     display: flex;
-    gap: var(--space-3);
+    gap: 24px;
     justify-content: space-between;
-    padding: var(--space-6) 0 0;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
 }
 
 .menu-cta h2 {
-    font-size: var(--fs-lg);
+    color: #7e3214;
+    font-size: 1.4rem;
     margin: 0 0 4px;
 }
 
 .menu-cta p {
+    font-size: 0.9rem;
     margin: 0;
 }
 
-/* ==========================================================
-   Menu page animations
-   ========================================================== */
-.menu-intro {
-    animation: fadeUp 700ms var(--ease-out) both;
-}
-
-.menu-toolbar {
-    animation: fadeUp 700ms var(--ease-out) 120ms both;
-}
-
-/* ==========================================================
-   Responsive
-   ========================================================== */
-@media (max-width: 900px) {
-    .menu-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 @media (max-width: 620px) {
-    .services-decor {
-        opacity: 0.12;
-        width: 130px;
-    }
-
-    /* Filter buttons scroll sideways instead of stacking into many rows */
-    .menu-filters {
-        flex-wrap: nowrap;
-        margin: 0 calc(var(--gutter) * -1);
-        overflow-x: auto;
-        padding: 4px var(--gutter) 6px;
-        scrollbar-width: none;
-    }
-
-    .menu-filters::-webkit-scrollbar {
-        display: none;
-    }
-
-    .filter-btn {
-        flex-shrink: 0;
-    }
-
-    .menu-card {
-        grid-template-areas:
-            "title"
-            "table"
-            "photo";
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .menu-photo {
-        justify-self: end;
-        margin-top: var(--space-3);
-    }
-
-    .menu-table thead th {
-        width: 60px;
-    }
-
-    .menu-extras {
-        gap: var(--space-3);
-        grid-template-columns: 1fr;
-    }
-
     .menu-cta {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .filter-btn {
+        font-size: 0.78rem;
+        padding: 7px 14px;
     }
 }
