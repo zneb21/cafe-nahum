@@ -1,10 +1,16 @@
 /* ==========================================================
    Menu page
    ========================================================== */
+/* Tan paper panel behind the whole menu, like the original design */
 .services-page {
+    background: #F3DFB8;
+    border-radius: 20px;
+    margin: var(--space-2) auto var(--space-8);
+    max-width: var(--page-width);
     overflow-x: clip;
-    padding-top: var(--space-4);
+    padding: var(--space-6) clamp(20px, 5vw, 56px);
     position: relative;
+    width: calc(100% - 2 * var(--space-2));
 }
 
 .services-decor {
@@ -99,28 +105,25 @@
 
 /* ---------- Categories ---------- */
 .menu-grid {
-    align-items: stretch;
+    align-items: start;
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-6) var(--space-8);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     position: relative;
     z-index: 1;
 }
 
-/* Each category is a tan paper card with its own accent colour */
+/* No boxes: each category is a coloured heading tag, a price table and a small photo */
 .menu-card {
     --card-accent: #8D3B16;
-    background: #F3DFB8;
-    border: 1px solid rgba(126, 50, 20, 0.25);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
+    border-bottom: 1px solid rgba(126, 50, 20, 0.3);
+    column-gap: var(--space-3);
     display: grid;
     grid-template-areas:
-        "title"
-        "table"
-        "photo";
-    grid-template-rows: auto 1fr auto;
-    padding: var(--space-4);
+        "title title"
+        "table photo";
+    grid-template-columns: minmax(0, 1fr) 120px;
+    padding-bottom: var(--space-4);
 }
 
 .menu-card[data-category="matcha"] {
@@ -144,7 +147,7 @@
     animation: fadeUp 400ms var(--ease-out) both;
 }
 
-/* Heading as a coloured tag, like the old menu */
+/* Heading as a coloured tag, like the original menu */
 .menu-card h2 {
     background: var(--card-accent);
     color: #FFF5DC;
@@ -153,19 +156,28 @@
     justify-self: start;
     margin: 0 0 var(--space-3);
     padding: 10px 18px;
+    rotate: -1deg;
 }
 
-/* Photo sits at the bottom of the card, same size in every card */
+.menu-card h2 i {
+    font-size: 1rem;
+    margin-right: 8px;
+}
+
+/* Small photo with a cream border and a hard shadow, beside the end of the list */
 .menu-photo {
-    aspect-ratio: 16 / 9;
-    background: var(--paper);
-    border-radius: 6px;
-    box-shadow: var(--shadow);
+    align-self: end;
+    border: 6px solid #FFF5DC;
+    box-shadow: 4px 5px 0 rgba(126, 50, 20, 0.2);
     grid-area: photo;
-    margin-top: var(--space-4);
+    height: 120px;
     object-fit: cover;
-    padding: 6px;
-    width: 100%;
+    rotate: 3deg;
+    width: 120px;
+}
+
+.menu-card:nth-child(even) .menu-photo {
+    rotate: -3deg;
 }
 
 /* ---------- Price tables ---------- */
@@ -231,18 +243,20 @@
     margin: var(--space-6) 0 0;
 }
 
-/* ---------- Extras: simple three-column list ---------- */
+/* ---------- Extras: dark brown band like the original menu ---------- */
 .menu-extras {
-    border-bottom: 1px solid var(--line);
-    border-top: 1px solid var(--line);
+    background: #8D3B16;
+    border-radius: 14px;
+    color: #FFF5DC;
     display: grid;
     gap: var(--space-6);
     grid-template-columns: repeat(3, 1fr);
-    margin-top: var(--space-3);
-    padding: var(--space-4) 0;
+    margin-top: var(--space-6);
+    padding: var(--space-4);
 }
 
 .menu-extras h3 {
+    color: #FFF5DC;
     font-size: var(--fs-sm);
     margin: 0 0 var(--space-1);
 }
@@ -321,7 +335,16 @@
     }
 
     .menu-card {
-        padding: var(--space-3);
+        grid-template-areas:
+            "title"
+            "table"
+            "photo";
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .menu-photo {
+        justify-self: end;
+        margin-top: var(--space-3);
     }
 
     .menu-table thead th {
