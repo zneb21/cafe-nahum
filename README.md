@@ -18,7 +18,7 @@ The site is built from scratch with **HTML5, CSS3 and plain (vanilla) JavaScript
 
 Café Nahum is an independent coffee shop at 18 Commission Civil Street, Barangay Marcelo H. del Pilar, Jaro, Iloilo City. It was made as a tribute to the founder's late father, Jojo. The name comes from Nahum, which means comfort, and the café lives by Papa's life verse, Nahum 1:7. Its logo says it best: *beans, bakes, books*.
 
-It serves coffee, matcha, fruit teas and milk drinks, and is open:
+It serves coffee, matcha, fruit teas, milk drinks and frappés, plus snacks, sandwiches, rice meals and pasta, and is open:
 
 | Day | Hours |
 |---|---|
@@ -36,7 +36,7 @@ It serves coffee, matcha, fruit teas and milk drinks, and is open:
 |---|---|---|
 | Home | `index.html` | The brand, a short welcome, a peek at the drinks, the café's story and its address and hours |
 | About | `about.html` | The story behind the café, Papa's life verse, the mission, vision and values |
-| Menu | `services.html` | Every drink with 16oz and 22oz prices, filter buttons, add-ons and a link to the contact page |
+| Menu | `services.html` | The full menu from the café’s latest Instagram menu (2 December 2026): coffee, matcha, fruit teas, milk drinks, frappés, snacks, sandwiches, rice meals and pasta, with filter buttons, add-ons and a link to the contact page |
 | Gallery | `gallery.html` | Nine photos of the café, its drinks and bakes, with a larger view when you tap one |
 | Contact | `contact.html` | Opening hours with an "open now" note, a map and directions link, social links and an inquiry form |
 
@@ -48,7 +48,7 @@ All scripts are in the `js/` folder and are written in plain JavaScript.
 |---|---|---|
 | Menu button (mobile navigation) | `js/main.js` | Opens and closes the side menu. Works with the mouse and keyboard, closes with Escape, keeps keyboard focus inside the menu while it is open. |
 | Gallery lightbox | `js/main.js` | Tap or click a photo to see it larger, with previous and next buttons, arrow keys and swipe. |
-| Menu filter | `js/menu.js` | Buttons show only Coffee, Matcha, Fruit Tea or Milk Drinks, and a line of text says how many drinks are shown. |
+| Menu filter | `js/menu.js` | Buttons show only Coffee, Matcha, Fruit Tea, Milk & Frappés or Food, and a line of text says how many items are shown. |
 | Form validation | `js/contact.js` | Checks the name, email, phone, inquiry type and message. Shows an error under each wrong field and moves the cursor to the first one. **This is a demonstration only: the form does not send any message.** |
 | Open now note | `js/hours.js` | Uses the visitor's clock to show "Open now" or "Closed now" and highlights today's opening hours. |
 | Scroll reveal | `js/reveal.js` | Cards and photos gently slide into view, one after another, the first time you scroll to them. |
