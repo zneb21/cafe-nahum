@@ -82,7 +82,7 @@
         });
 
         window.addEventListener('resize', () => {
-            if (isOpen && window.matchMedia('(min-width: 52rem)').matches) finishClose(true);
+            if (isOpen && window.innerWidth > 620) finishClose(true);
         });
     }
 
@@ -114,13 +114,8 @@
         const nextButton = dialog.querySelector('.gallery-lightbox-next');
         const photos = triggers.map((trigger) => {
             const img = trigger.querySelector('img');
-            return {
-                trigger,
-                img,
-                src: img.dataset.full || img.currentSrc || img.src,
-                alt: img.alt,
-                caption: trigger.closest('figure') ? .querySelector('figcaption') ? .innerText.trim() || img.alt
-            };
+            return { trigger, img, src: img.dataset.full || img.currentSrc || img.src,
+                alt: img.alt, caption: trigger.closest('figure')?.querySelector('figcaption')?.innerText.trim() || img.alt };
         });
         let currentIndex = 0;
         let opener = null;
