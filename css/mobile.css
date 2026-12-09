@@ -1,0 +1,753 @@
+/* ==========================================================
+   PHONE AND TABLET STYLES ("paper cafe" look)
+   This file is loaded last on every page.
+   Part 1 (up to 1024px): the paper look shared by phones and tablets.
+   Part 2 (up to 620px): the one-column phone layout.
+   The laptop design (wider than 1024px) is not changed by this file.
+   Fonts stay the same as the laptop: Cubano, Poppins and Gorditas.
+   ========================================================== */
+
+
+/* ==========================================================
+   PART 1: PAPER LOOK FOR PHONES AND TABLETS
+   ========================================================== */
+@media (max-width: 1024px) {
+
+    /* ---------- Top bar with a dashed "torn notebook" line ---------- */
+    .header {
+        background-color: var(--cream);
+        background-image: url('../images/paper-grain.png');
+        border-bottom: 2px dashed var(--sand);
+        position: sticky;
+        top: 0;
+        z-index: 25;
+    }
+
+    /* ---------- Small labels look like handwriting on masking tape ---------- */
+    .eyebrow,
+    .menu-label,
+    .gallery-kicker,
+    .purpose-label {
+        background: var(--sand);
+        color: var(--rust);
+        display: inline-block;
+        font-family: 'Gorditas', 'Poppins', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        padding: 4px 14px;
+        rotate: -2deg;
+        text-transform: lowercase;
+    }
+
+    /* ---------- Menu sheet: big links with an arrow, current page on tape ---------- */
+    .sidebar-menu > a:not(.sidebar-logo) {
+        align-items: center;
+        border-bottom: 0;
+        color: var(--text);
+        display: flex;
+        font-family: 'Cubano', 'Arial Black', sans-serif;
+        font-size: 2rem;
+        justify-content: space-between;
+        padding: 12px 16px;
+    }
+
+    .sidebar-menu > a:not(.sidebar-logo)::after {
+        color: var(--orange-text);
+        content: "→";
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.4rem;
+    }
+
+    .sidebar-menu > a[aria-current="page"] {
+        background: var(--sand);
+        color: var(--rust);
+        rotate: -1deg;
+    }
+
+    .sidebar-menu > a[aria-current="page"]::before {
+        display: none;
+    }
+
+    /* ==========================================================
+       HOME
+       ========================================================== */
+
+    /* Opening hours as a sticky note */
+    .hours-note {
+        background: var(--tan);
+        rotate: -1deg;
+    }
+
+    /* Story text sits on a paper card that overlaps the photo */
+    .story-copy {
+        background: var(--paper);
+        box-shadow: var(--shadow);
+        padding: 28px 22px;
+        position: relative;
+        rotate: 1deg;
+    }
+
+    .story-copy::before {
+        background: var(--tape);
+        content: '';
+        height: 24px;
+        left: 50%;
+        position: absolute;
+        top: -12px;
+        translate: -50% 0;
+        width: 90px;
+    }
+
+    /* Address card with a dashed stitched border */
+    .visit-copy {
+        background: var(--sand);
+        box-shadow: var(--shadow);
+        outline: 2px dashed rgba(107, 38, 6, 0.35);
+        outline-offset: -12px;
+        padding: 30px 24px;
+        rotate: -1deg;
+    }
+
+    .visit-copy .eyebrow {
+        background: transparent;
+        padding: 0;
+    }
+
+    /* ==========================================================
+       MENU: the drinks are written on a chalkboard
+       ========================================================== */
+    .services-page {
+        background: transparent;
+        overflow: visible; /* needed so the filter bar can stick to the top */
+    }
+
+    .services-page::before,
+    .services-decor {
+        display: none;
+    }
+
+    .menu-intro {
+        border-bottom: 0;
+    }
+
+    /* Filter buttons look like paper tabs */
+    .menu-toolbar {
+        background-color: var(--cream);
+        background-image: url('../images/paper-grain.png');
+        border-bottom: 2px dashed var(--sand);
+        position: sticky;
+        z-index: 5;
+    }
+
+    .filter-btn {
+        background: var(--tan);
+        border: 0;
+        border-radius: 3px;
+        box-shadow: 0 2px 4px rgba(91, 47, 18, 0.15);
+        color: var(--text);
+        min-height: 44px;
+    }
+
+    .filter-btn.active {
+        background: var(--rust);
+        color: var(--paper);
+        rotate: -2deg;
+    }
+
+    /* The chalkboard with a wooden frame */
+    .menu-layout {
+        background: #2B2925;
+        border: 10px solid #7A4A26;
+        border-radius: 14px;
+        box-shadow: 0 10px 24px rgba(59, 36, 20, 0.3);
+        padding: 24px 20px 8px;
+    }
+
+    .menu-section {
+        border-bottom: 1px dashed rgba(255, 248, 231, 0.25);
+    }
+
+    .menu-section:last-child {
+        border-bottom: 0;
+    }
+
+    /* Category names are written in yellow chalk */
+    .menu-section h2 {
+        background: transparent;
+        color: #F2D58A;
+        font-size: 1.7rem;
+        padding: 0;
+        rotate: -2deg;
+        transform: none;
+    }
+
+    .menu-heading {
+        color: rgba(255, 248, 231, 0.7);
+    }
+
+    .menu-list li {
+        border-bottom: 1px dotted rgba(255, 248, 231, 0.25);
+        color: var(--paper);
+    }
+
+    .menu-list li b {
+        color: #F2D58A;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+    }
+
+    /* The extras become a sticky note: "make it yours" */
+    .menu-extras {
+        background: var(--tan);
+        box-shadow: var(--shadow);
+        color: var(--text);
+        rotate: 1deg;
+    }
+
+    .menu-extras h3 {
+        color: var(--rust);
+    }
+
+    /* ==========================================================
+       GALLERY: polaroids held up with tape
+       ========================================================== */
+    .gallery-card::before {
+        background: var(--tape);
+        content: '';
+        height: 22px;
+        left: 50%;
+        position: absolute;
+        top: -10px;
+        translate: -50% 0;
+        width: 70px;
+        z-index: 2;
+    }
+
+    .gallery-card figcaption {
+        background: transparent;
+        color: var(--text);
+        font-family: 'Gorditas', 'Poppins', sans-serif;
+        text-align: center;
+        text-transform: lowercase;
+    }
+
+    /* ==========================================================
+       ABOUT: mission and vision on lined notebook paper
+       ========================================================== */
+    .purpose-card {
+        background-color: var(--paper);
+        background-image: repeating-linear-gradient(transparent 0, transparent 31px, #EAD9C8 31px, #EAD9C8 32px);
+        border-left: 3px solid #E7B9A6;
+        box-shadow: var(--shadow);
+        padding: 28px 22px;
+        position: relative;
+    }
+
+    .purpose-card::before {
+        background: var(--tape);
+        content: '';
+        height: 24px;
+        left: 50%;
+        position: absolute;
+        top: -12px;
+        translate: -50% 0;
+        width: 90px;
+    }
+
+    .purpose-label {
+        background: transparent;
+        color: var(--olive);
+        padding: 0;
+    }
+
+    /* Values as little sticky notes */
+    .value {
+        background: var(--tan);
+        box-shadow: var(--shadow);
+        padding: 18px 12px;
+    }
+
+    .value:nth-child(even) {
+        rotate: 1.5deg;
+    }
+
+    .value:nth-child(odd) {
+        rotate: -1.5deg;
+    }
+
+    /* ==========================================================
+       CONTACT
+       ========================================================== */
+
+    /* "Open now" is a handwritten note with an olive outline */
+    .open-status {
+        border: 2px solid var(--olive);
+        border-radius: 10px;
+        color: var(--olive);
+        font-family: 'Gorditas', 'Poppins', sans-serif;
+        rotate: -2deg;
+    }
+
+    /* The hours card is a paper note with tape */
+    .hours-box::before {
+        background: var(--tape);
+        content: '';
+        height: 24px;
+        left: 50%;
+        position: absolute;
+        top: -12px;
+        translate: -50% 0;
+        width: 90px;
+    }
+
+    /* The form looks like a page torn out of a notebook */
+    .contact-form-section {
+        background-color: var(--paper);
+        background-image: repeating-linear-gradient(transparent 0, transparent 33px, #EFE3D3 33px, #EFE3D3 34px);
+        border-left: 3px solid #E7B9A6;
+    }
+
+    /* ---------- Footer social icons in soft circles ---------- */
+    .footer-social a {
+        align-items: center;
+        background: rgba(255, 248, 231, 0.15);
+        border-radius: 50%;
+        display: flex;
+        height: 44px;
+        justify-content: center;
+        width: 44px;
+    }
+}
+
+
+/* ==========================================================
+   PART 2: PHONE LAYOUT (620px wide or smaller)
+   One column, big buttons, swipe rows.
+   ========================================================== */
+@media (max-width: 620px) {
+
+    .header {
+        padding: 10px 16px;
+    }
+
+    .logo img {
+        width: 112px;
+    }
+
+    .site-menu-toggle,
+    .site-menu-toggle[aria-expanded="true"] {
+        height: 44px;
+        right: 16px;
+        top: 10px;
+        width: 44px;
+    }
+
+    /* Menu sheet covers the whole phone screen */
+    .sidebar-menu {
+        padding: 80px 20px 32px;
+        width: 100%;
+    }
+
+    .sidebar-logo {
+        display: none;
+    }
+
+    /* Buttons are full width and easy to tap */
+    .btn {
+        justify-content: center;
+        min-height: 52px;
+        width: 100%;
+    }
+
+    /* The second link on a screen becomes an outlined pill button */
+    .hero-buttons .text-link,
+    .visit-actions .text-link,
+    .story-copy .text-link {
+        align-items: center;
+        border: 1.5px solid var(--rust);
+        border-radius: 999px;
+        display: flex;
+        justify-content: center;
+        min-height: 52px;
+        width: 100%;
+    }
+
+    /* ---------- HOME ---------- */
+
+    /* First screen: the big word, the cup overlapping it, then the message */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 18px 16px 28px;
+    }
+
+    /* "order" puts the big word first and the cup right under it */
+    .hero-title {
+        font-size: 19vw;
+        order: 1;
+        position: relative;
+        top: 0;
+    }
+
+    .coffee-cup {
+        margin-top: -14vw;
+        order: 2;
+        text-align: center;
+    }
+
+    .coffee-cup img {
+        height: auto;
+        margin: 0 auto;
+        width: 72%;
+    }
+
+    .hero-left {
+        margin: 0;
+        max-width: none;
+        order: 3;
+    }
+
+    .hero-right {
+        margin: 0;
+        max-width: none;
+        order: 4;
+    }
+
+    .hero-left h1 {
+        font-size: 2.2rem;
+        line-height: 1.05;
+        margin: 8px 0 12px;
+    }
+
+    .hero-right p {
+        margin: 0 0 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-botanical {
+        display: none;
+    }
+
+    .preview,
+    .story,
+    .visit {
+        display: block;
+        padding: 40px 16px;
+    }
+
+    .preview-copy p:not(.eyebrow) {
+        margin: 0 0 20px;
+    }
+
+    /* The drink polaroids become a row you swipe sideways */
+    .pinboard {
+        display: flex;
+        gap: 16px;
+        margin: 28px -16px 0;
+        overflow-x: auto;
+        padding: 20px 16px 24px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .pin,
+    .pin-1,
+    .pin-2,
+    .pin-3,
+    .pin-4 {
+        flex: 0 0 64%;
+        margin: 0;
+        scroll-snap-align: center;
+    }
+
+    .pin figcaption {
+        flex-direction: row;
+        font-size: 0.95rem;
+    }
+
+    .pinboard-note {
+        display: none;
+    }
+
+    /* Story: the photo, then the paper card overlapping its bottom edge */
+    .story-photo {
+        margin: 0 12px;
+        max-width: none;
+    }
+
+    .story-photo img {
+        aspect-ratio: 1 / 1;
+    }
+
+    .story-copy {
+        margin: -30px 4px 0;
+    }
+
+    .visit-actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hours-note {
+        margin-top: 36px;
+        max-width: none;
+    }
+
+    /* ---------- MENU ---------- */
+    .services-page {
+        border-radius: 0;
+        margin: 0;
+        padding: 28px 16px 0;
+        width: 100%;
+    }
+
+    .menu-intro h1 {
+        font-size: 2.6rem;
+    }
+
+    .menu-toolbar {
+        margin: 0 -16px 20px;
+        padding: 10px 16px;
+        top: 65px;
+    }
+
+    .menu-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 6px 2px;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+    }
+
+    .menu-layout {
+        display: block;
+        margin: 0 -6px;
+    }
+
+    .menu-section {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+    }
+
+    .menu-section .menu-list,
+    .menu-section .menu-heading {
+        padding-right: 0;
+    }
+
+    .menu-heading,
+    .menu-list li {
+        grid-template-columns: 1fr 56px 56px;
+    }
+
+    .menu-list li {
+        font-size: 0.95rem;
+        padding: 10px 0;
+    }
+
+    /* Photos are hidden on the phone chalkboard to keep it short */
+    .menu-photo {
+        display: none;
+    }
+
+    .menu-cta {
+        align-items: stretch;
+        flex-direction: column;
+        margin-top: 32px;
+    }
+
+    .menu-extras {
+        display: block;
+        margin: 8px 0 32px;
+        padding: 24px 20px;
+    }
+
+    .menu-extras > div {
+        margin-bottom: 16px;
+    }
+
+    /* ---------- GALLERY: two polaroids per row ---------- */
+    .gallery-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .gallery-botanical {
+        display: none;
+    }
+
+    .gallery-grid {
+        column-count: 1;
+        display: grid;
+        gap: 22px 12px;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 12px;
+    }
+
+    .gallery-card,
+    .gallery-card--portrait,
+    .gallery-card--natural,
+    .gallery-card-room {
+        margin: 0;
+        padding: 6px 6px 4px;
+    }
+
+    .gallery-card:nth-child(odd) {
+        transform: rotate(-2deg);
+    }
+
+    .gallery-card:nth-child(even) {
+        transform: rotate(2deg);
+    }
+
+    .gallery-card img {
+        aspect-ratio: 3 / 4;
+        height: auto;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .gallery-card figcaption {
+        font-size: 0.85rem;
+        margin: 4px 0 0;
+        padding: 6px 4px;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .about-leaf {
+        display: none;
+    }
+
+    .about-photo {
+        margin: 24px 8px 0;
+    }
+
+    .purpose {
+        display: block;
+    }
+
+    .purpose-card {
+        margin-bottom: 32px;
+    }
+
+    .value-list {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .value {
+        text-align: center;
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .contact-botanical,
+    .sign-photo {
+        display: none;
+    }
+
+    .contact-heading {
+        display: block;
+    }
+
+    .visit-board {
+        display: block;
+    }
+
+    .hours-box {
+        margin: 20px 0 0;
+        rotate: -1deg;
+        width: auto;
+    }
+
+    /* The map photo becomes a polaroid under the hours */
+    .map-frame {
+        margin-top: 32px;
+    }
+
+    /* "Get directions" becomes a big button you can tap with your thumb */
+    .map-directions-btn {
+        align-items: center;
+        background: var(--rust);
+        border: 0;
+        border-radius: 999px;
+        color: var(--cream);
+        display: flex;
+        justify-content: center;
+        margin-top: 16px;
+        min-height: 52px;
+        width: 100%;
+    }
+
+    .contact-content {
+        display: block;
+    }
+
+    .contact-details {
+        margin-bottom: 48px;
+    }
+
+    /* Social links: big paper tiles */
+    .social-links {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .social-links a {
+        align-items: center;
+        background: var(--tan);
+        box-shadow: 0 2px 4px rgba(91, 47, 18, 0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        justify-content: center;
+        min-height: 64px;
+    }
+
+    .form-row {
+        display: block;
+    }
+
+    .form-field {
+        margin-bottom: 14px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+        font-size: 16px;
+        min-height: 48px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        min-height: 52px;
+        width: 100%;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+        margin-top: 40px;
+        padding-top: 80px;
+    }
+}
