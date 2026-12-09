@@ -94,7 +94,7 @@ cafe-nahum/
 ├── images/           Photos, logo and decorations (lowercase file names, compressed)
 └── docs/
     ├── cafe-nahum-documentation.pdf   Project documentation
-    └── screenshots/                   Laptop and phone screenshots of every page
+    └── screenshots/                   Laptop, tablet and phone screenshots of every page, plus interactive screens
 ```
 
 **Project documentation:** [docs/cafe-nahum-documentation.pdf](docs/cafe-nahum-documentation.pdf)
