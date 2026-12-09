@@ -228,6 +228,22 @@
     animation: writeIn 1000ms ease-in-out 800ms both;
 }
 
+/* Laptop: each value is a soft card, so the hover lift has room around the text */
+@media (min-width: 1025px) {
+    /* The padding is cancelled by a negative margin, so the text keeps its place */
+    .value {
+        border: 1px solid transparent;
+        border-radius: 14px;
+        margin: -16px -14px;
+        padding: 16px 14px;
+    }
+
+    .value:hover {
+        background: var(--paper);
+        border-color: var(--line);
+    }
+}
+
 @media (hover: hover) and (pointer: fine) {
     .value:hover .value-icon {
         background: var(--orange);
