@@ -171,6 +171,7 @@
 }
 
 .menu-extras h3 {
+    color: var(--paper); /* light text on the dark brown band */
     font-size: 1rem;
     margin: 0 0 8px;
 }
