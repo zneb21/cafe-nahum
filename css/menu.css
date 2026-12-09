@@ -74,7 +74,7 @@
 
 .menu-layout {
     display: grid;
-    gap: 42px;
+    gap: 0 42px;
     grid-template-columns: 1fr 1fr;
     position: relative;
     z-index: 1;
@@ -153,16 +153,9 @@
 .coffee-photo { bottom: 20px; height: 120px; transform: rotate(-3deg); }
 .milk-photo { bottom: 18px; height: 120px; transform: rotate(4deg); }
 
-.menu-column .menu-section:first-child {
-    padding-right: 130px;
-}
-
-.menu-column .menu-section:not(:first-child) {
-    padding-right: 0;
-}
-
-.menu-column .menu-section:not(:first-child) .menu-list,
-.menu-column .menu-section:not(:first-child) .menu-heading {
+/* Every category leaves room for its photo, so the rows line up */
+.menu-section .menu-list,
+.menu-section .menu-heading {
     padding-right: 130px;
 }
 
@@ -253,9 +246,8 @@
         grid-template-columns: 1fr 52px 52px;
     }
 
-    .menu-column .menu-section:first-child,
-    .menu-column .menu-section:not(:first-child) .menu-list,
-    .menu-column .menu-section:not(:first-child) .menu-heading {
+    .menu-section .menu-list,
+    .menu-section .menu-heading {
         padding-right: 105px;
     }
 
@@ -348,21 +340,13 @@
     margin: 12px 0 0;
 }
 
-/* A hidden category disappears; a column with nothing left disappears too */
+/* A hidden category disappears and the rest move up */
 .menu-section.is-hidden {
     display: none;
 }
 
 .menu-section.is-showing {
     animation: fadeUp 400ms ease both;
-}
-
-.menu-column:not(:has(.menu-section:not(.is-hidden))) {
-    display: none;
-}
-
-.menu-layout:has(> .menu-column:not(:has(.menu-section:not(.is-hidden)))) {
-    grid-template-columns: minmax(0, 560px);
 }
 
 /* ---------- Price note and call to action ---------- */
