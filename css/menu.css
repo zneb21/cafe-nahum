@@ -1,7 +1,7 @@
 /* Menu page */
 .services-page {
-    background: #f3dfb8;
-    color: #5d2b16;
+    background: var(--tan);
+    color: var(--text);
     margin: 10px auto 70px;
     max-width: 1180px;
     overflow: hidden;
@@ -10,7 +10,7 @@
 }
 
 .services-page::before {
-    background: #e6c78d;
+    background: var(--sand);
     border-radius: 50%;
     content: '';
     height: 300px;
@@ -59,7 +59,7 @@
 }
 
 .menu-intro h1 {
-    color: #7e3214;
+    color: var(--rust-dark);
     font-size: 3.8rem;
     line-height: 0.95;
     margin: 0 0 14px;
@@ -88,8 +88,8 @@
 }
 
 .menu-section h2 {
-    background: #8d3b16;
-    color: #fff5dc;
+    background: var(--rust);
+    color: var(--paper);
     display: inline-block;
     font-size: 1.25rem;
     margin: 0 0 13px;
@@ -110,7 +110,7 @@
 }
 
 .menu-heading {
-    color: #8d3b16;
+    color: var(--rust);
     font-size: 0.8125rem;
     font-weight: 700;
     text-align: right;
@@ -138,7 +138,7 @@
 }
 
 .menu-photo {
-    border: 6px solid #fff5dc;
+    border: 6px solid var(--paper);
     box-shadow: 4px 5px 0 rgba(126, 50, 20, 0.2);
     object-fit: cover;
     position: absolute;
@@ -160,8 +160,8 @@
 }
 
 .menu-extras {
-    background: #8d3b16;
-    color: #fff5dc;
+    background: var(--rust);
+    color: var(--paper);
     display: grid;
     gap: 25px;
     grid-template-columns: repeat(3, 1fr);
@@ -314,9 +314,9 @@
 
 .filter-btn {
     background: transparent;
-    border: 1.5px solid #8d3b16;
+    border: 1.5px solid var(--rust);
     border-radius: 999px;
-    color: #8d3b16;
+    color: var(--rust);
     cursor: pointer;
     font: inherit;
     font-size: 0.82rem;
@@ -330,8 +330,8 @@
 }
 
 .filter-btn.active {
-    background: #8d3b16;
-    color: #fff5dc;
+    background: var(--rust);
+    color: var(--paper);
 }
 
 .menu-status {
@@ -369,7 +369,7 @@
 }
 
 .menu-cta h2 {
-    color: #7e3214;
+    color: var(--rust-dark);
     font-size: 1.4rem;
     margin: 0 0 4px;
 }
