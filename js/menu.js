@@ -50,22 +50,21 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Updates the text below the filter buttons
-    function updateStatus(filter, categoryCount, drinkCount) {
+    function updateStatus(filter, categoryCount, itemCount) {
         if (!menuStatus) return;
 
-        const drinkWord = drinkCount === 1 ? 'drink' : 'drinks';
-
         if (filter === 'all') {
-            menuStatus.textContent = `Showing all ${drinkCount} ${drinkWord} in ${categoryCount} categories.`;
+            menuStatus.textContent = `Showing all ${itemCount} items in ${categoryCount} categories.`;
         } else {
             const labels = {
                 'coffee': 'coffee',
                 'matcha': 'matcha',
                 'fruit-tea': 'fruit tea',
-                'milk': 'milk'
+                'milk': 'milk and frappé',
+                'food': 'food'
             };
             const label = labels[filter] || filter;
-            menuStatus.textContent = `Showing ${drinkCount} ${label} ${drinkWord}.`;
+            menuStatus.textContent = `Showing ${itemCount} ${label} items.`;
         }
     }
 });
