@@ -157,16 +157,6 @@
         grid-template-columns: 1fr 1fr;
     }
 
-    .menu-section .menu-list,
-    .menu-section .menu-heading {
-        padding-right: 0;
-    }
-
-    /* Photos are hidden on the tablet chalkboard too */
-    .menu-photo {
-        display: none;
-    }
-
     .menu-extras {
         margin-left: -28px;
         margin-right: -28px;

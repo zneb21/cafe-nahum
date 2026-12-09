@@ -66,7 +66,7 @@
 }
 
 .menu-description {
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.6;
     margin: 0;
     max-width: 390px;
@@ -112,7 +112,7 @@
 .menu-heading {
     color: var(--rust);
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     text-align: right;
 }
 
@@ -122,14 +122,15 @@
     padding: 0;
 }
 
+/* Same Poppins size and weight as the text on the other pages */
 .menu-list li {
     border-bottom: 1px dotted rgba(126, 50, 20, 0.55);
-    font-size: 0.82rem;
-    padding: 6px 0;
+    font-size: 0.9375rem;
+    padding: 7px 0;
 }
 
 .menu-list li span {
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .menu-list li b {
@@ -137,26 +138,42 @@
     text-align: right;
 }
 
-.menu-photo {
-    border: 6px solid var(--paper);
-    box-shadow: 4px 5px 0 rgba(126, 50, 20, 0.2);
-    object-fit: cover;
+/* A few drink photos sit next to the title (laptop only) */
+.menu-photos {
+    display: flex;
     position: absolute;
-    right: 0;
-    transform: rotate(3deg);
-    width: 115px;
+    right: 40px;
+    top: 70px;
+    z-index: 1;
 }
 
-.house-photo { bottom: 18px; height: 115px; }
-.matcha-photo { bottom: 20px; height: 120px; transform: rotate(-4deg); }
-.tea-photo { bottom: 20px; height: 120px; }
-.coffee-photo { bottom: 20px; height: 120px; transform: rotate(-3deg); }
-.milk-photo { bottom: 18px; height: 120px; transform: rotate(4deg); }
+.menu-polaroid {
+    background: var(--paper);
+    box-shadow: 0 6px 14px rgba(91, 47, 18, 0.18);
+    margin: 0 0 0 6px;
+    padding: 7px 7px 0;
+    rotate: -4deg;
+    width: 96px;
+}
 
-/* Every category leaves room for its photo, so the rows line up */
-.menu-section .menu-list,
-.menu-section .menu-heading {
-    padding-right: 130px;
+.menu-polaroid:nth-child(even) {
+    margin-top: 26px;
+    rotate: 5deg;
+}
+
+.menu-polaroid img {
+    aspect-ratio: 4 / 5;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+}
+
+.menu-polaroid figcaption {
+    font-family: 'Gorditas', cursive;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    padding: 6px 0 8px;
+    text-align: center;
 }
 
 .menu-extras {
@@ -181,7 +198,7 @@
 }
 
 .menu-extras p {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     margin: 5px 0;
 }
 
@@ -196,6 +213,13 @@
 
 .services-footer p {
     bottom: 20px;
+}
+
+/* The photo group only fits next to the title on laptops */
+@media (max-width: 1024px) {
+    .menu-photos {
+        display: none;
+    }
 }
 
 @media (max-width: 900px) {
@@ -237,7 +261,6 @@
     }
 
     .menu-list li {
-        font-size: 0.8125rem;
         gap: 5px;
         grid-template-columns: 1fr 52px 52px;
     }
@@ -245,15 +268,6 @@
     .menu-heading {
         gap: 5px;
         grid-template-columns: 1fr 52px 52px;
-    }
-
-    .menu-section .menu-list,
-    .menu-section .menu-heading {
-        padding-right: 105px;
-    }
-
-    .menu-photo {
-        width: 90px;
     }
 
     .menu-extras {
@@ -307,37 +321,81 @@
     z-index: 1;
 }
 
+/* Filter bar: one paper strip with an icon and an item count on each button */
 .menu-filters {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(91, 47, 18, 0.08);
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
+    max-width: 100%;
+    padding: 6px;
+    width: fit-content;
 }
 
 .filter-btn {
+    align-items: center;
     background: transparent;
-    border: 1.5px solid var(--rust);
-    border-radius: 999px;
-    color: var(--rust);
+    border: 0;
+    border-radius: 12px;
+    color: var(--text);
     cursor: pointer;
+    display: inline-flex;
     font: inherit;
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 8px 18px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
     transition: background-color 200ms ease, color 200ms ease;
+    white-space: nowrap;
+}
+
+.filter-btn i {
+    color: var(--rust);
+    font-size: 1rem;
+}
+
+/* Number of items in that category (filled in by js/menu.js) */
+.filter-count {
+    background: var(--tan);
+    border-radius: 999px;
+    color: var(--rust-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 26px;
+    padding: 2px 7px;
+    text-align: center;
+}
+
+.filter-count:empty {
+    display: none;
 }
 
 .filter-btn:hover {
-    background: rgba(141, 59, 22, 0.1);
+    background: rgba(228, 197, 138, 0.35);
 }
 
 .filter-btn.active {
     background: var(--rust);
+    box-shadow: 0 4px 10px rgba(137, 51, 10, 0.3);
+    color: var(--paper);
+}
+
+.filter-btn.active i {
+    color: var(--paper);
+}
+
+.filter-btn.active .filter-count {
+    background: rgba(255, 248, 231, 0.22);
     color: var(--paper);
 }
 
 .menu-status {
     color: var(--orange-text);
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     margin: 12px 0 0;
 }
 
@@ -385,11 +443,6 @@
         align-items: flex-start;
         flex-direction: column;
     }
-
-    .filter-btn {
-        font-size: 0.8125rem;
-        padding: 7px 14px;
-    }
 }
 
 
@@ -416,21 +469,6 @@
 .menu-section.cols-4 .menu-heading,
 .menu-section.cols-4 .menu-list li {
     grid-template-columns: 1fr 50px 50px 50px 50px;
-}
-
-/* Sections without a photo, or with many columns, use the full width */
-.menu-section.no-photo .menu-list,
-.menu-section.no-photo .menu-heading,
-.menu-section.cols-3 .menu-list,
-.menu-section.cols-3 .menu-heading {
-    padding-right: 0;
-}
-
-/* The photo of a 3-column section sits under its list instead of beside it */
-.menu-section.cols-3 .menu-photo {
-    display: block;
-    margin: 16px 0 0 auto;
-    position: static;
 }
 
 .menu-list li b {

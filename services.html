@@ -89,15 +89,24 @@
             <p class="menu-description">Freshly made drinks and good food for slow mornings, study breaks, and everything in between.</p>
         </section>
 
+        <!-- A few of our drinks (laptop only, next to the title) -->
+        <div class="menu-photos">
+            <figure class="menu-polaroid"><img src="images/drink-3.jpg" alt="Biscoff and chocolate iced drinks"><figcaption>Biscoff latte</figcaption></figure>
+            <figure class="menu-polaroid"><img src="images/drink-5.jpg" alt="Iced coffee in a jar"><figcaption>Iced coffee</figcaption></figure>
+            <figure class="menu-polaroid"><img src="images/drink-2.jpg" alt="Iced matcha latte"><figcaption>Matcha latte</figcaption></figure>
+            <figure class="menu-polaroid"><img src="images/drink-1.jpg" alt="Strawberry milk drink"><figcaption>Strawberry milk</figcaption></figure>
+            <figure class="menu-polaroid"><img src="images/drink-4.jpg" alt="Lemon blue ocean iced tea"><figcaption>Lemon blue ocean</figcaption></figure>
+        </div>
+
         <!-- Category filter buttons (controlled by js/menu.js) -->
         <section class="menu-toolbar" aria-label="Menu filters">
             <div class="menu-filters" role="group" aria-label="Filter the menu by category">
-                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="filter-btn" data-filter="coffee" aria-pressed="false">Coffee</button>
-                <button type="button" class="filter-btn" data-filter="matcha" aria-pressed="false">Matcha</button>
-                <button type="button" class="filter-btn" data-filter="fruit-tea" aria-pressed="false">Fruit Tea</button>
-                <button type="button" class="filter-btn" data-filter="milk" aria-pressed="false">Milk &amp; Frappés</button>
-                <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">Food</button>
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><i class="bi bi-grid" aria-hidden="true"></i> All <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="coffee" aria-pressed="false"><i class="bi bi-cup-hot" aria-hidden="true"></i> Coffee <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="matcha" aria-pressed="false"><i class="bi bi-flower1" aria-hidden="true"></i> Matcha <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="fruit-tea" aria-pressed="false"><i class="bi bi-brightness-high" aria-hidden="true"></i> Fruit Tea <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="milk" aria-pressed="false"><i class="bi bi-cup" aria-hidden="true"></i> Milk &amp; Frappés <span class="filter-count"></span></button>
+                <button type="button" class="filter-btn" data-filter="food" aria-pressed="false"><i class="bi bi-egg-fried" aria-hidden="true"></i> Food <span class="filter-count"></span></button>
             </div>
             <p class="menu-status" id="menu-status" aria-live="polite">Showing the full menu.</p>
         </section>
@@ -116,10 +125,9 @@
                     <li><span>White Mocha</span><b>159</b><b>139</b><b>159</b></li>
                     <li><span>Pumpkin Spice Latte</span><b>169</b><b>149</b><b>169</b></li>
                 </ul>
-                <img class="menu-photo house-photo" src="images/drink-3.jpg" alt="Biscoff and chocolate iced drinks">
             </section>
 
-            <section class="menu-section cols-4 no-photo" data-category="coffee" aria-labelledby="classic-title">
+            <section class="menu-section cols-4" data-category="coffee" aria-labelledby="classic-title">
                 <h2 id="classic-title"><i class="bi bi-cup-straw" aria-hidden="true"></i> Classic Blends</h2>
                 <div class="menu-heading"><span></span><span>Iced<br>16oz</span><span>Iced<br>12oz</span><span>Hot<br>12oz</span><span>Hot<br>8oz</span></div>
                 <ul class="menu-list">
@@ -143,7 +151,6 @@
                     <li><span>Honey Oat Latte</span><b>170</b></li>
                     <li><span>Cinnamon Oat Latte</span><b>165</b></li>
                 </ul>
-                <img class="menu-photo coffee-photo" src="images/drink-5.jpg" alt="Iced coffee in a jar">
             </section>
 
             <section class="menu-section cols-3" data-category="matcha" aria-labelledby="matcha-title">
@@ -159,7 +166,6 @@
                     <li><span>Biscoff Matcha</span><b>185</b><b>169</b><b>185</b></li>
                     <li><span>Coco Matcha</span><b>169</b><b>159</b><b>–<span class="visually-hidden"> not available</span></b></li>
                 </ul>
-                <img class="menu-photo matcha-photo" src="images/drink-2.jpg" alt="Iced matcha latte">
             </section>
 
             <section class="menu-section cols-2" data-category="milk" aria-labelledby="milk-title">
@@ -172,7 +178,6 @@
                     <li><span>Dark Chocolate Milk</span><b>119</b><b>119</b></li>
                     <li><span>White Chocolate Milk</span><b>119</b><b>119</b></li>
                 </ul>
-                <img class="menu-photo milk-photo" src="images/drink-1.jpg" alt="Strawberry milk drink">
             </section>
 
             <section class="menu-section cols-2" data-category="fruit-tea" aria-labelledby="tea-title">
@@ -185,10 +190,9 @@
                     <li><span>Passionfruit</span><b>119</b><b>135</b></li>
                     <li><span>Lychee</span><b>119</b><b>135</b></li>
                 </ul>
-                <img class="menu-photo tea-photo" src="images/drink-4.jpg" alt="Lemon blue ocean iced tea">
             </section>
 
-            <section class="menu-section cols-1 no-photo" data-category="milk" aria-labelledby="shakes-title">
+            <section class="menu-section cols-1" data-category="milk" aria-labelledby="shakes-title">
                 <h2 id="shakes-title"><i class="bi bi-cup" aria-hidden="true"></i> Milkshakes &amp; Frappés</h2>
                 <div class="menu-heading"><span></span><span>20oz</span></div>
                 <ul class="menu-list">
@@ -204,7 +208,7 @@
                 </ul>
             </section>
 
-            <section class="menu-section cols-1 no-photo" data-category="food" aria-labelledby="snacks-title">
+            <section class="menu-section cols-1" data-category="food" aria-labelledby="snacks-title">
                 <h2 id="snacks-title"><i class="bi bi-basket" aria-hidden="true"></i> Snacks</h2>
                 <div class="menu-heading"><span></span><span>Price</span></div>
                 <ul class="menu-list">
@@ -218,7 +222,7 @@
                 </ul>
             </section>
 
-            <section class="menu-section cols-1 no-photo" data-category="food" aria-labelledby="sandwiches-title">
+            <section class="menu-section cols-1" data-category="food" aria-labelledby="sandwiches-title">
                 <h2 id="sandwiches-title"><i class="bi bi-egg-fried" aria-hidden="true"></i> Sandwiches</h2>
                 <div class="menu-heading"><span></span><span>Price</span></div>
                 <ul class="menu-list">
@@ -231,7 +235,7 @@
                 </ul>
             </section>
 
-            <section class="menu-section cols-1 no-photo" data-category="food" aria-labelledby="breakfast-title">
+            <section class="menu-section cols-1" data-category="food" aria-labelledby="breakfast-title">
                 <h2 id="breakfast-title"><i class="bi bi-sun" aria-hidden="true"></i> All-Day Breakfast</h2>
                 <div class="menu-heading"><span></span><span>Price</span></div>
                 <ul class="menu-list">
@@ -244,7 +248,7 @@
                 </ul>
             </section>
 
-            <section class="menu-section cols-1 no-photo" data-category="food" aria-labelledby="ricemeals-title">
+            <section class="menu-section cols-1" data-category="food" aria-labelledby="ricemeals-title">
                 <h2 id="ricemeals-title"><i class="bi bi-star" aria-hidden="true"></i> House Specialty Rice Meals</h2>
                 <div class="menu-heading"><span></span><span>Price</span></div>
                 <ul class="menu-list">
@@ -258,7 +262,7 @@
                 </ul>
             </section>
 
-            <section class="menu-section cols-1 no-photo" data-category="food" aria-labelledby="pasta-title">
+            <section class="menu-section cols-1" data-category="food" aria-labelledby="pasta-title">
                 <h2 id="pasta-title"><i class="bi bi-fire" aria-hidden="true"></i> Pasta</h2>
                 <div class="menu-heading"><span></span><span>Price</span></div>
                 <ul class="menu-list">

@@ -8,6 +8,23 @@ document.addEventListener('DOMContentLoaded', function () {
     // Show the full menu when the page first loads
     updateStatus('all', menuCards.length, countDrinks(menuCards));
 
+    // Write how many items each filter button shows inside its small badge
+    filterButtons.forEach(function (button) {
+        const filter = button.dataset.filter;
+        const badge = button.querySelector('.filter-count');
+        let cards = [];
+
+        menuCards.forEach(function (card) {
+            if (filter === 'all' || card.dataset.category === filter) {
+                cards.push(card);
+            }
+        });
+
+        if (badge) {
+            badge.textContent = countDrinks(cards);
+        }
+    });
+
     filterButtons.forEach(function (button) {
         button.addEventListener('click', function () {
             const selected = button.dataset.filter;

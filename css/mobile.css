@@ -131,7 +131,7 @@
         border-bottom: 0;
     }
 
-    /* Filter buttons look like paper tabs */
+    /* The filter bar stays at the top while you scroll */
     .menu-toolbar {
         background-color: var(--cream);
         background-image: url('../images/paper-grain.png');
@@ -140,19 +140,8 @@
         z-index: 5;
     }
 
-    .filter-btn {
-        background: var(--tan);
-        border: 0;
-        border-radius: 3px;
-        box-shadow: 0 2px 4px rgba(91, 47, 18, 0.15);
-        color: var(--text);
-        min-height: 44px;
-    }
-
-    .filter-btn.active {
-        background: var(--rust);
-        color: var(--paper);
-        rotate: -2deg;
+    .menu-filters {
+        width: 100%;
     }
 
     /* The chalkboard with a wooden frame */
@@ -560,10 +549,15 @@
         top: 65px;
     }
 
+    /* One row you swipe sideways (no grey scrollbar) */
     .menu-filters {
         flex-wrap: nowrap;
         overflow-x: auto;
-        padding: 6px 2px;
+        scrollbar-width: none;
+    }
+
+    .menu-filters::-webkit-scrollbar {
+        display: none;
     }
 
     .filter-btn {
@@ -621,11 +615,6 @@
     .menu-heading {
         font-size: 0.8125rem;
         line-height: 1.2;
-    }
-
-    /* Photos are hidden on the phone chalkboard to keep it short */
-    .menu-photo {
-        display: none;
     }
 
     .menu-cta {
