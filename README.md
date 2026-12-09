@@ -51,7 +51,7 @@ All scripts are in the `js/` folder and are written in plain JavaScript.
 | Menu filter | `js/menu.js` | Buttons show only Coffee, Matcha, Fruit Tea or Milk Drinks, and a line of text says how many drinks are shown. |
 | Form validation | `js/contact.js` | Checks the name, email, phone, inquiry type and message. Shows an error under each wrong field and moves the cursor to the first one. **This is a demonstration only: the form does not send any message.** |
 | Open now note | `js/hours.js` | Uses the visitor's clock to show "Open now" or "Closed now" and highlights today's opening hours. |
-| Scroll reveal | `js/reveal.js` | On phones and tablets, cards and photos gently slide into view the first time you scroll to them. |
+| Scroll reveal | `js/reveal.js` | Cards and photos gently slide into view, one after another, the first time you scroll to them. |
 
 ## Design
 
@@ -62,6 +62,7 @@ All scripts are in the `js/` folder and are written in plain JavaScript.
   - **Laptop / PC** (wider than 1024px): the full design with the big "NAHUMANS" word and the coffee cup in front of it.
   - **Tablet** (621px to 1024px): two-column layout.
   - **Phone** (620px and below): one column, big buttons, swipe rows, a full-screen menu and a tab bar at the bottom of the screen with every page one tap away.
+- **Animations:** smooth fade when moving between pages, buttons that press in when tapped, photos and notes that lift on mouse hover, and cards that slide in as you scroll (all in `css/animations.css`).
 - **Accessibility:** every photo has alt text, every form field has a label, there is a visible focus ring for keyboard users, a "Skip to content" link, and animations turn off for people who choose "reduce motion" on their device.
 
 ## Folder Structure
@@ -81,13 +82,14 @@ cafe-nahum/
 │   ├── gallery.css   Gallery page
 │   ├── contact.css   Contact page
 │   ├── mobile.css    Phone layout and the paper look for phones and tablets
-│   └── tablet.css    Tablet layout
+│   ├── tablet.css    Tablet layout
+│   └── animations.css All animations: page transitions, hover and press effects
 ├── js/
 │   ├── main.js       Menu button and gallery lightbox
 │   ├── menu.js       Menu filter buttons
 │   ├── contact.js    Contact form validation
 │   ├── hours.js      "Open now" note
-│   └── reveal.js     Scroll reveal on phones and tablets
+│   └── reveal.js     Scroll reveal for cards and photos
 ├── fonts/            Cubano, Poppins and Gorditas font files
 ├── images/           Photos, logo and decorations (lowercase file names, compressed)
 └── docs/
