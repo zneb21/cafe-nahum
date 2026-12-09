@@ -58,6 +58,7 @@
 }
 
 .about-note em {
+    font-style: normal; /* Gorditas has no italic style */
     font-size: 1rem;
 }
 

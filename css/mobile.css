@@ -286,6 +286,7 @@
         border-radius: 10px;
         color: var(--olive);
         font-family: 'Gorditas', 'Poppins', sans-serif;
+        font-weight: 700; /* Gorditas only has 400 and 700 */
         rotate: -2deg;
     }
 
