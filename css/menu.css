@@ -52,7 +52,7 @@
 
 .menu-label {
     color: var(--orange-text);
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     margin: 0 0 10px;
@@ -111,7 +111,7 @@
 
 .menu-heading {
     color: #8d3b16;
-    font-size: 0.7rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     text-align: right;
 }
@@ -180,7 +180,7 @@
 }
 
 .menu-extras p {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     margin: 5px 0;
 }
 
@@ -236,7 +236,7 @@
     }
 
     .menu-list li {
-        font-size: 0.72rem;
+        font-size: 0.8125rem;
         gap: 5px;
         grid-template-columns: 1fr 52px 52px;
     }
@@ -386,7 +386,7 @@
     }
 
     .filter-btn {
-        font-size: 0.78rem;
+        font-size: 0.8125rem;
         padding: 7px 14px;
     }
 }
