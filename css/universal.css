@@ -187,7 +187,6 @@ textarea:focus-visible {
     justify-content: space-between;
     padding: var(--space-3) var(--header-pad);
     position: relative;
-    z-index: 10;
 }
 
 .logo img {
@@ -211,6 +210,7 @@ textarea:focus-visible {
     font-weight: 600;
     letter-spacing: 0.08em;
     padding: 10px 18px;
+    position: relative;
     transition: background-color 200ms ease, color 200ms ease;
 }
 
@@ -218,9 +218,28 @@ textarea:focus-visible {
     background: rgba(137, 51, 10, 0.1);
 }
 
-.main-nav a.active {
+.main-nav a.active,
+.main-nav a[aria-current="page"] {
     background: var(--rust);
     color: var(--cream);
+}
+
+/* Underline that slides in on hover */
+.main-nav a::after {
+    background: currentColor;
+    bottom: 5px;
+    content: "";
+    height: 2px;
+    left: 18px;
+    position: absolute;
+    right: 18px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+}
+
+.main-nav a:hover::after {
+    transform: scaleX(1);
 }
 
 .nav-icon {
@@ -285,6 +304,29 @@ textarea:focus-visible {
     display: none !important;
 }
 
+/* Dark layer behind the open sidebar (created by js/main.js) */
+.sidebar-backdrop[hidden] {
+    display: none !important;
+}
+
+.sidebar-backdrop {
+    background: rgba(24, 18, 12, 0.48);
+    inset: 0;
+    opacity: 0;
+    position: fixed;
+    transition: opacity 200ms ease;
+    z-index: 19;
+}
+
+.sidebar-backdrop.is-open {
+    opacity: 1;
+}
+
+/* Stop the page behind the sidebar from scrolling */
+body.menu-open {
+    overflow: hidden;
+}
+
 .sidebar-menu {
     background-color: var(--cream);
     background-image: url('../images/paper-grain.png');
@@ -295,11 +337,18 @@ textarea:focus-visible {
     height: 100dvh;
     overflow-y: auto;
     padding: var(--space-4);
+    overscroll-behavior: contain;
     position: fixed;
     right: 0;
     top: 0;
+    transform: translateX(100%);
+    transition: transform 200ms ease;
     width: min(320px, 86vw);
     z-index: 20;
+}
+
+.sidebar-menu.is-open {
+    transform: translateX(0);
 }
 
 .sidebar-logo {
