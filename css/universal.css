@@ -1,4 +1,80 @@
 /* ==========================================================
+   Fonts (saved in the fonts/ folder, so they always load,
+   even without internet or if an outside font website is down)
+   ========================================================== */
+@font-face {
+    font-display: swap;
+    font-family: 'Cubano';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/cubano.woff') format('woff');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 300;
+    src: url('../fonts/poppins-300.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/poppins-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: italic;
+    font-weight: 400;
+    src: url('../fonts/poppins-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    src: url('../fonts/poppins-500.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    src: url('../fonts/poppins-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/poppins-700.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Gorditas';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/gorditas-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-display: swap;
+    font-family: 'Gorditas';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../fonts/gorditas-700.woff2') format('woff2');
+}
+
+/* ==========================================================
    Shared styles used by every page
    ========================================================== */
 
