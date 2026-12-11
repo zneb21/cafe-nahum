@@ -1,6 +1,5 @@
 /* Gallery page */
 .gallery-page {
-    background: #f8ebd3;
     min-height: 820px;
     overflow: hidden;
     padding: 0 3.2vw 72px;
@@ -16,7 +15,7 @@
 }
 
 .gallery-kicker {
-    color: #a84b16;
+    color: var(--orange-text);
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -25,7 +24,7 @@
 }
 
 .gallery-heading h1 {
-    color: #8d300c;
+    color: var(--rust);
     font-size: var(--title-size);
     letter-spacing: 0.01em;
     line-height: 0.78;
@@ -34,7 +33,7 @@
 }
 
 .gallery-note {
-    color: #a84b16;
+    color: var(--orange-text);
     font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: clamp(1.25rem, 2.2vw, 1.85rem);
     line-height: 1.15;
@@ -52,7 +51,7 @@
 }
 
 .gallery-note-final::after {
-    background: #a84b16;
+    background: var(--orange-text);
     border-radius: 999px;
     bottom: -0.16em;
     content: "";
@@ -96,7 +95,7 @@
 }
 
 .gallery-card {
-    background: #fff8e7;
+    background: var(--paper);
     break-inside: avoid;
     box-shadow: 0 5px 9px rgba(91, 47, 18, 0.2);
     display: inline-block;
@@ -135,7 +134,7 @@
 
 .gallery-image-trigger:focus-visible {
     border-radius: 2px;
-    outline: 3px solid #89330A;
+    outline: 3px solid var(--rust);
     outline-offset: 3px;
 }
 
@@ -152,7 +151,7 @@
 .gallery-card figcaption {
     background: #e8cf91;
     box-sizing: border-box;
-    color: #68401c;
+    color: var(--text);
     font-family: 'Cubano', 'Arial Black', sans-serif;
     font-size: 0.95rem;
     line-height: 1.2;
@@ -181,7 +180,7 @@
 
 /* Larger gallery view */
 .gallery-lightbox {
-    background: #F8EBD3;
+    background: var(--cream);
     border: 0;
     border-radius: 12px;
     box-shadow: 0 12px 40px rgba(36, 27, 18, 0.35);
@@ -213,10 +212,10 @@
 
 .gallery-lightbox-close {
     align-self: flex-end;
-    background: #89330A;
+    background: var(--rust);
     border: 0;
     border-radius: 999px;
-    color: #F8EBD3;
+    color: var(--cream);
     cursor: pointer;
     font: 600 0.95rem 'Poppins', sans-serif;
     min-height: 44px;
@@ -226,11 +225,11 @@
 }
 
 .gallery-lightbox-close:hover {
-    background: #D0680F;
+    background: var(--orange);
 }
 
 .gallery-lightbox-close:focus-visible {
-    outline: 3px solid #89330A;
+    outline: 3px solid var(--rust);
     outline-offset: 3px;
 }
 
@@ -244,10 +243,10 @@
 }
 
 .gallery-lightbox-nav {
-    background: #89330A;
+    background: var(--rust);
     border: 0;
     border-radius: 999px;
-    color: #F8EBD3;
+    color: var(--cream);
     cursor: pointer;
     font: 500 2.2rem/1 'Poppins', sans-serif;
     justify-self: center;
@@ -257,11 +256,11 @@
 }
 
 .gallery-lightbox-nav:hover,
-.gallery-lightbox-close:hover { background: #D0680F; }
+.gallery-lightbox-close:hover { background: var(--orange); }
 
 .gallery-lightbox-nav:focus-visible,
 .gallery-lightbox-close:focus-visible {
-    outline: 3px solid #89330A;
+    outline: 3px solid var(--rust);
     outline-offset: 3px;
 }
 
@@ -300,7 +299,7 @@
 
 .gallery-lightbox-caption,
 .gallery-lightbox-counter {
-    color: #68401c;
+    color: var(--text);
     font-family: 'Cubano', 'Arial Black', sans-serif;
     margin: 0;
     transition: opacity 160ms ease;
