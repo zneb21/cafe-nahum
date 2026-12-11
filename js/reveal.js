@@ -5,11 +5,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // Very old browsers do not have IntersectionObserver, so we skip the effect
     if (!('IntersectionObserver' in window)) return;
 
-    // Everything we want to animate
+    // Everything we want to animate. (The About photo and the Contact
+    // hours card already have their own animation when the page opens.)
     const items = document.querySelectorAll(
         '.pin, .story-photo, .story-copy, .visit-copy, .hours-note, ' +
         '.menu-section, .menu-extras, .gallery-card, .purpose-card, .value, ' +
-        '.about-photo, .verse, .hours-box, .map-frame, .contact-form-section'
+        '.verse, .map-frame, .contact-form-section'
     );
 
     // This watcher tells us when an item scrolls onto the screen
@@ -23,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 // effects react right away
                 setTimeout(function () {
                     item.style.transitionDelay = '';
-                }, 800);
+                }, 700);
 
                 // Each item only animates once
                 watcher.unobserve(item);
