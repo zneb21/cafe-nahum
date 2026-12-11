@@ -199,14 +199,6 @@
     font-weight: 500;
 }
 
-.services-footer {
-    margin-top: 0;
-}
-
-.services-footer p {
-    bottom: 20px;
-}
-
 /* The photo group only fits next to the title on wide laptops
    (below 1200px it would cover the title) */
 @media (max-width: 1199px) {
