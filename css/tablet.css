@@ -1,7 +1,8 @@
 /* ==========================================================
    TABLET LAYOUT (screens from 621px to 1024px wide)
-   Loaded last on every page. Phones use mobile.css and laptops
-   use the normal page styles, so this only changes tablets.
+   Loaded after mobile.css on every page, so it can change the
+   shared phone/tablet look for tablets only. Laptops use the
+   normal page styles.
    Tablets get two columns where the laptop has two or three.
    ========================================================== */
 
@@ -11,7 +12,7 @@
     .header {
         background-color: var(--cream);
         background-image: url('../images/paper-grain.png');
-        border-bottom: 1px solid var(--line);
+        border-bottom: 2px dashed var(--sand);
         flex-wrap: nowrap;
         padding: 12px 24px;
         position: sticky;
@@ -147,7 +148,7 @@
         margin: 0 -28px 24px;
         padding: 12px 28px;
         position: sticky;
-        top: 73px;
+        top: var(--sticky-top);
         z-index: 5;
     }
 

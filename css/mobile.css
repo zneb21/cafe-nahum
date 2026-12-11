@@ -1,6 +1,7 @@
 /* ==========================================================
    PHONE AND TABLET STYLES ("paper cafe" look)
-   This file is loaded last on every page.
+   Loaded after the page stylesheet and before tablet.css and
+   animations.css on every page.
    Part 1 (up to 1024px): the paper look shared by phones and tablets.
    Part 2 (up to 620px): the one-column phone layout.
    The laptop design (wider than 1024px) is not changed by this file.
@@ -542,7 +543,7 @@
     .menu-toolbar {
         margin: 0 -16px 20px;
         padding: 10px 16px;
-        top: 65px;
+        top: var(--sticky-top);
     }
 
     /* One row you swipe sideways (no grey scrollbar) */
