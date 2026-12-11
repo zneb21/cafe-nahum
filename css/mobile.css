@@ -25,10 +25,7 @@
     }
 
     /* ---------- Small labels look like handwriting on masking tape ---------- */
-    .eyebrow,
-    .menu-label,
-    .gallery-kicker,
-    .purpose-label {
+    .eyebrow {
         background: var(--sand);
         color: var(--rust);
         display: inline-block;
@@ -188,14 +185,8 @@
     }
 
     /* ==========================================================
-       ABOUT: mission and vision on lined notebook paper
+       ABOUT
        ========================================================== */
-    .purpose-label {
-        background: transparent;
-        color: var(--olive);
-        padding: 0;
-    }
-
     /* Values as little sticky notes */
     .value {
         background: var(--tan);
@@ -288,7 +279,8 @@
         display: grid;
         grid-template-columns: repeat(5, 1fr);
         left: 0;
-        padding: 6px 4px 8px;
+        /* Extra space at the bottom on phones with a home bar (iPhone) */
+        padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
         position: fixed;
         right: 0;
         z-index: 24;
@@ -319,7 +311,12 @@
 
     /* Leave room at the bottom so the tab bar never covers the footer */
     body {
-        padding-bottom: 72px;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+
+    /* Focused form fields and #links are not hidden behind the tab bar */
+    html {
+        scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
 
     /* Menu sheet covers the whole phone screen */
@@ -370,8 +367,9 @@
         top: 0;
     }
 
+    /* The cup only tucks under the bottom of the word, so NAHUMANS stays readable */
     .coffee-cup {
-        margin-top: -14vw;
+        margin-top: -7vw;
         order: 2;
         text-align: center;
     }
@@ -586,27 +584,22 @@
     }
 
     .gallery-grid {
-        column-count: 1;
-        display: grid;
         gap: 22px 12px;
         grid-template-columns: 1fr 1fr;
         padding-top: 12px;
     }
 
-    .gallery-card,
-    .gallery-card--portrait,
-    .gallery-card--natural,
-    .gallery-card-room {
+    .gallery-card {
         margin: 0;
         padding: 6px 6px 4px;
     }
 
     .gallery-card:nth-child(odd) {
-        transform: rotate(-2deg);
+        --card-tilt: -2deg;
     }
 
     .gallery-card:nth-child(even) {
-        transform: rotate(2deg);
+        --card-tilt: 2deg;
     }
 
     .gallery-card img {
@@ -632,8 +625,9 @@
         display: none;
     }
 
+    /* Extra room on the right so the orange frame stays on the screen */
     .about-photo {
-        margin: 24px 8px 0;
+        margin: 24px 20px 0 4px;
     }
 
     .purpose {
@@ -684,6 +678,12 @@
         margin-top: 32px;
     }
 
+    /* A taller map, so the streets are easy to read on a phone */
+    .map-frame iframe {
+        aspect-ratio: auto;
+        height: 260px;
+    }
+
     /* "Get directions" becomes a big button you can tap with your thumb */
     .map-directions-btn {
         align-items: center;
@@ -706,22 +706,18 @@
         margin-bottom: 48px;
     }
 
-    /* Social links: big paper tiles */
+    /* Social links: one compact paper row each (icon, name, arrow) */
     .social-links {
-        display: grid;
         gap: 10px;
-        grid-template-columns: 1fr 1fr 1fr;
     }
 
     .social-links a {
-        align-items: center;
         background: var(--tan);
-        box-shadow: 0 2px 4px rgba(91, 47, 18, 0.15);
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        justify-content: center;
-        min-height: 64px;
+        border-bottom: 0;
+        border-radius: var(--radius-small);
+        box-shadow: var(--shadow-soft);
+        min-height: 56px;
+        padding: 0 18px;
     }
 
     .form-row {
@@ -748,9 +744,14 @@
         width: 100%;
     }
 
+    /* Reset stays a short underlined link, not a full-width line */
+    .form-buttons button[type="reset"] {
+        min-height: 44px;
+        width: auto;
+    }
+
     /* ---------- Footer ---------- */
     .footer {
         margin-top: 40px;
-        padding-top: 80px;
     }
 }
