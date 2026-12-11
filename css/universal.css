@@ -93,8 +93,15 @@
     --text: #3B2414;
     --line: rgba(137, 51, 10, 0.2);
 
-    /* One shadow for paper and photo frames */
+    /* Shadows: resting paper, lifted on hover, and soft for bars */
     --shadow: 0 6px 14px rgba(91, 47, 18, 0.15);
+    --shadow-lift: 0 12px 24px rgba(91, 47, 18, 0.2);
+    --shadow-soft: 0 3px 8px rgba(91, 47, 18, 0.12);
+
+    /* Rounded corners (paper and photos stay square on purpose) */
+    --radius-pill: 999px;
+    --radius-card: 14px;
+    --radius-small: 10px;
 
     /* Type scale: 14 / 16 / 20 / 28 / 44 / 72 */
     --fs-xs: 0.875rem;
@@ -121,21 +128,29 @@
     /* Header spans the full screen: logo and menu button sit near the edges */
     --header-pad: clamp(16px, 2.5vw, 40px);
 
-    /* Animation timing */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    /* Animation timing: one easing and three speeds for the whole site */
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --fast: 150ms;   /* pressing, colour changes */
+    --medium: 250ms; /* hover lift and shadow */
+    --slow: 400ms;   /* photo viewer, side menu, scroll reveal */
+
+    /* Where sticky things stop under the sticky header (tablet and phone) */
+    --sticky-top: 0px;
 }
 
 /* Page titles get smaller on tablets and phones, the same on every page */
 @media (max-width: 1024px) {
     :root {
         --title-size: 4.5rem;
+        --sticky-top: 73px;
     }
 }
 
 @media (max-width: 620px) {
     :root {
         --title-size: 3.25rem;
+        --sticky-top: 65px;
     }
 }
 
@@ -148,6 +163,8 @@
 html {
     -webkit-text-size-adjust: 100%;
     overflow-x: hidden;
+    /* Links like #hours stop below the sticky header, not under it */
+    scroll-padding-top: calc(var(--sticky-top) + 16px);
 }
 
 /* Cream paper with a light grain */
