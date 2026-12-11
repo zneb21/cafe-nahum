@@ -97,7 +97,7 @@
         dialog.className = 'gallery-lightbox';
         dialog.setAttribute('aria-label', 'Cafe Nahum photo viewer');
         dialog.innerHTML = `
-            <button class="gallery-lightbox-close" type="button" aria-label="Close photo viewer">Close</button>
+            <button class="gallery-lightbox-close" type="button" aria-label="Close photo viewer">Close photo</button>
             <div class="gallery-lightbox-stage">
                 <button class="gallery-lightbox-nav gallery-lightbox-prev" type="button" aria-label="Previous photo">‹</button>
                 <img class="gallery-lightbox-image" alt="">
@@ -164,7 +164,7 @@
                 dialog.classList.remove('is-closing');
                 if (returnFocus && opener) opener.focus({ preventScroll: true });
                 opener = null;
-            }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180);
+            }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 150);
         };
 
         triggers.forEach((trigger, index) => trigger.addEventListener('click', () => {
