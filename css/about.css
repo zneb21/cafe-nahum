@@ -131,6 +131,27 @@
     margin: 0 0 var(--space-2);
 }
 
+/* Mission and vision are written on taped notebook paper (every screen size) */
+.purpose-card {
+    background-color: var(--paper);
+    background-image: var(--paper-lines);
+    border-left: 3px solid var(--margin-line);
+    box-shadow: var(--shadow);
+    padding: clamp(28px, 4vw, var(--space-6)) clamp(22px, 4vw, var(--space-6));
+    position: relative;
+}
+
+.purpose-card::before {
+    background: var(--tape);
+    content: '';
+    height: 24px;
+    left: 50%;
+    position: absolute;
+    top: -12px;
+    translate: -50% 0;
+    width: 90px;
+}
+
 .purpose-card h2 {
     font-size: var(--fs-lg);
     margin: 0 0 var(--space-2);
@@ -202,13 +223,15 @@
 }
 
 /* The handwritten note "writes" itself from left to right */
+/* The note is "written" from left to right. The -20px keeps the
+   tilted letters from being cut off at the edges when it is done. */
 @keyframes writeIn {
     from {
-        clip-path: inset(0 100% 0 0);
+        clip-path: inset(-20px 100% -20px -20px);
     }
 
     to {
-        clip-path: inset(0 0 0 0);
+        clip-path: inset(-20px -20px -20px -20px);
     }
 }
 
@@ -225,7 +248,7 @@
 }
 
 .about-note {
-    animation: writeIn 1000ms ease-in-out 800ms both;
+    animation: writeIn 700ms ease-in-out 500ms both;
 }
 
 /* Laptop: each value is a soft card, so the hover lift has room around the text */
@@ -238,9 +261,11 @@
         padding: 16px 14px;
     }
 
-    .value:hover {
-        background: var(--paper);
-        border-color: var(--line);
+    @media (hover: hover) and (pointer: fine) {
+        .value:hover {
+            background: var(--paper);
+            border-color: var(--line);
+        }
     }
 }
 

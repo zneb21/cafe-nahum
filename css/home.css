@@ -229,6 +229,26 @@
     rotate: 0deg;
 }
 
+/* The story text is a paper card held up with tape (every screen size) */
+.story-copy {
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    padding: clamp(28px, 4vw, var(--space-6)) clamp(22px, 4vw, var(--space-6));
+    position: relative;
+    rotate: 1deg;
+}
+
+.story-copy::before {
+    background: var(--tape);
+    content: '';
+    height: 24px;
+    left: 50%;
+    position: absolute;
+    top: -12px;
+    translate: -50% 0;
+    width: 90px;
+}
+
 .story-copy p:not(.eyebrow) {
     margin: 0 0 var(--space-3);
     max-width: 540px;
@@ -240,6 +260,21 @@
     display: grid;
     gap: var(--space-8);
     grid-template-columns: 7fr 5fr;
+}
+
+/* The address is a sand card with a stitched (dashed) border */
+.visit-copy {
+    background: var(--sand);
+    box-shadow: var(--shadow);
+    outline: 2px dashed rgba(107, 38, 6, 0.35);
+    outline-offset: -12px;
+    padding: clamp(30px, 4vw, var(--space-6)) clamp(24px, 4vw, var(--space-6));
+    rotate: -1deg;
+}
+
+.visit-copy .eyebrow {
+    background: transparent;
+    padding: 0;
 }
 
 .visit-copy > p:not(.eyebrow) {

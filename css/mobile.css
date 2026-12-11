@@ -80,41 +80,6 @@
         rotate: -1deg;
     }
 
-    /* Story text sits on a paper card that overlaps the photo */
-    .story-copy {
-        background: var(--paper);
-        box-shadow: var(--shadow);
-        padding: 28px 22px;
-        position: relative;
-        rotate: 1deg;
-    }
-
-    .story-copy::before {
-        background: var(--tape);
-        content: '';
-        height: 24px;
-        left: 50%;
-        position: absolute;
-        top: -12px;
-        translate: -50% 0;
-        width: 90px;
-    }
-
-    /* Address card with a dashed stitched border */
-    .visit-copy {
-        background: var(--sand);
-        box-shadow: var(--shadow);
-        outline: 2px dashed rgba(107, 38, 6, 0.35);
-        outline-offset: -12px;
-        padding: 30px 24px;
-        rotate: -1deg;
-    }
-
-    .visit-copy .eyebrow {
-        background: transparent;
-        padding: 0;
-    }
-
     /* ==========================================================
        MENU: the drinks are written on a chalkboard
        ========================================================== */
@@ -225,26 +190,6 @@
     /* ==========================================================
        ABOUT: mission and vision on lined notebook paper
        ========================================================== */
-    .purpose-card {
-        background-color: var(--paper);
-        background-image: repeating-linear-gradient(transparent 0, transparent 31px, #EAD9C8 31px, #EAD9C8 32px);
-        border-left: 3px solid #E7B9A6;
-        box-shadow: var(--shadow);
-        padding: 28px 22px;
-        position: relative;
-    }
-
-    .purpose-card::before {
-        background: var(--tape);
-        content: '';
-        height: 24px;
-        left: 50%;
-        position: absolute;
-        top: -12px;
-        translate: -50% 0;
-        width: 90px;
-    }
-
     .purpose-label {
         background: transparent;
         color: var(--olive);
@@ -295,8 +240,8 @@
     /* The form looks like a page torn out of a notebook */
     .contact-form-section {
         background-color: var(--paper);
-        background-image: repeating-linear-gradient(transparent 0, transparent 33px, #EFE3D3 33px, #EFE3D3 34px);
-        border-left: 3px solid #E7B9A6;
+        background-image: var(--paper-lines);
+        border-left: 3px solid var(--margin-line);
     }
 
     /* ---------- Footer social icons in soft circles ---------- */
@@ -519,7 +464,7 @@
     }
 
     .story-copy {
-        margin: -30px 4px 0;
+        margin: -12px 4px 0;
     }
 
     .visit-actions {
