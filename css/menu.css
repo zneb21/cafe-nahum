@@ -9,6 +9,7 @@
     position: relative;
 }
 
+/* Soft sand circle tucked behind the title in the top-left corner */
 .services-page::before {
     background: var(--sand);
     border-radius: 50%;
@@ -17,7 +18,7 @@
     left: -130px;
     opacity: 0.35;
     position: absolute;
-    top: 160px;
+    top: -90px;
     width: 300px;
 }
 
@@ -31,7 +32,7 @@
 
 .services-decor-left {
     bottom: 180px;
-    left: -55px;
+    left: -110px; /* mostly off the card, so it stays out of the price note */
     transform: rotate(20deg);
 }
 
@@ -43,26 +44,16 @@
 
 .menu-intro {
     border-bottom: 2px solid var(--orange-text);
-    margin-bottom: 36px;
+    margin-bottom: var(--space-4);
     max-width: 560px;
     padding-bottom: 24px;
     position: relative;
     z-index: 1;
 }
 
-.menu-label {
-    color: var(--orange-text);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    margin: 0 0 10px;
-}
-
 .menu-intro h1 {
-    color: var(--rust-dark);
     font-size: var(--title-size);
-    line-height: 0.95;
-    margin: 0 0 14px;
+    margin: 0 0 var(--space-2);
 }
 
 .menu-description {
@@ -204,6 +195,7 @@
 
 .menu-extras p b {
     float: right;
+    font-variant-numeric: tabular-nums;
     font-weight: 500;
 }
 
@@ -215,8 +207,9 @@
     bottom: 20px;
 }
 
-/* The photo group only fits next to the title on laptops */
-@media (max-width: 1024px) {
+/* The photo group only fits next to the title on wide laptops
+   (below 1200px it would cover the title) */
+@media (max-width: 1199px) {
     .menu-photos {
         display: none;
     }
@@ -360,6 +353,7 @@
     border-radius: 999px;
     color: var(--rust-dark);
     font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     font-weight: 600;
     min-width: 26px;
     padding: 2px 7px;
@@ -420,13 +414,12 @@
     display: flex;
     gap: 24px;
     justify-content: space-between;
-    margin-bottom: 36px;
+    margin-bottom: var(--space-4);
     position: relative;
     z-index: 1;
 }
 
 .menu-cta h2 {
-    color: var(--rust-dark);
     font-size: var(--fs-lg);
     margin: 0 0 4px;
 }
