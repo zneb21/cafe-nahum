@@ -1,4 +1,10 @@
 /* ==========================================================
+   SHARED STYLES (every page)
+   Fonts, design tokens (colours, sizes, spacing, shadows, motion),
+   the header, the side menu, buttons, focus rings and the footer.
+   ========================================================== */
+
+/* ==========================================================
    Fonts (saved in the fonts/ folder, so they always load,
    even without internet or if an outside font website is down)
    ========================================================== */

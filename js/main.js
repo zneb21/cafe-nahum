@@ -1,3 +1,9 @@
+// Shared scripts for every page
+// 1. The menu button: opens and closes the side menu (mouse, keyboard
+//    and Escape), and keeps keyboard focus inside it while it is open.
+// 2. The gallery photo viewer: opens a larger photo in a <dialog>, with
+//    previous and next buttons, arrow keys, swipe and Escape to close.
+
 (() => {
     const menuToggle = document.querySelector('.site-menu-toggle');
     const sidebarMenu = document.getElementById('sidebar-menu');

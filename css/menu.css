@@ -1,4 +1,9 @@
-/* Menu page */
+/* ==========================================================
+   Menu page
+   The original menu design: a tan card with the full drinks and
+   food menu, the filter buttons and the rust add-ons band.
+   (On phones and tablets mobile.css turns it into a chalkboard.)
+   ========================================================== */
 .services-page {
     background: var(--tan);
     color: var(--text);

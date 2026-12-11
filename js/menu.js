@@ -1,3 +1,8 @@
+// Menu filter buttons
+// Each button shows only one group (Coffee, Matcha, Fruit Tea, Milk &
+// Frappes or Food), marks itself as pressed, and a line of text says how
+// many items are showing, so screen readers hear the change too.
+
 document.addEventListener('DOMContentLoaded', function () {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const menuCards = document.querySelectorAll('.menu-section');

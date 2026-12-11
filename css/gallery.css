@@ -1,4 +1,9 @@
-/* Gallery page */
+/* ==========================================================
+   Gallery page
+   Nine polaroid photos in an even grid (3 columns on laptops,
+   2 on tablets and phones), and the larger photo viewer that
+   js/main.js opens when you click a photo.
+   ========================================================== */
 .gallery-page {
     min-height: 820px;
     overflow: hidden;
