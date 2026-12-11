@@ -102,6 +102,10 @@
     --paper-lines: repeating-linear-gradient(transparent 0, transparent 31px, #EAD9C8 31px, #EAD9C8 32px);
     --margin-line: #E7B9A6;
 
+    /* Rust of the torn footer picture, and the light fill of form fields */
+    --footer-rust: #973B0F;
+    --field: #FFFDF7;
+
     /* Rounded corners (paper and photos stay square on purpose) */
     --radius-pill: 999px;
     --radius-card: 14px;
@@ -165,6 +169,8 @@
 }
 
 html {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
     overflow-x: hidden;
     /* Links like #hours stop below the sticky header, not under it */
@@ -251,6 +257,20 @@ h3 {
     line-height: 1.2;
 }
 
+/* Even line lengths: headings are balanced, paragraphs avoid a lonely
+   last word. Old browsers ignore this and wrap as usual. */
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p,
+li,
+blockquote {
+    text-wrap: pretty;
+}
+
 /* Same content width and left edge on every page */
 .container {
     margin-left: auto;
@@ -261,11 +281,13 @@ h3 {
 }
 
 /* Small uppercase label (at most one per section) */
+/* Small label above a heading. It is the same on every page.
+   (On phones and tablets mobile.css turns it into a strip of tape.) */
 .eyebrow {
     color: var(--orange-text);
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     margin: 0 0 var(--space-2);
     text-transform: uppercase;
 }
@@ -286,11 +308,15 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
     outline: 3px solid var(--rust);
-    outline-offset: 3px;
+    outline-offset: 2px;
 }
 
-/* On the dark footer the focus ring is cream so it stays easy to see */
-.footer a:focus-visible {
+/* On rust surfaces (footer, solid buttons, the chosen filter) the ring is
+   cream with a rust edge, so it stays easy to see */
+.footer a:focus-visible,
+.btn:focus-visible,
+.filter-btn.active:focus-visible {
+    box-shadow: 0 0 0 5px var(--rust);
     outline-color: var(--cream);
 }
 
@@ -307,6 +333,7 @@ textarea:focus-visible {
     font-size: var(--fs-xs);
     font-weight: 600;
     gap: var(--space-1);
+    justify-content: center;
     letter-spacing: 0.02em;
     padding: 14px 28px;
     transition: background-color 200ms ease, scale 160ms var(--ease-out);
@@ -316,6 +343,24 @@ textarea:focus-visible {
     .btn:hover {
         background: var(--orange);
     }
+}
+
+/* Content photos get a faint 1px edge so light photos don't melt into
+   the paper (pure black at 10%, so it never tints the photo) */
+.pin img,
+.story-photo img,
+.about-photo img,
+.gallery-card img,
+.menu-polaroid img,
+.sign-photo img,
+.gallery-lightbox-image {
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+}
+
+/* A button that starts with an icon looks centred with 2px less on that side */
+.btn:has(> i:first-child) {
+    padding-left: 26px;
 }
 
 /* Second action: an underlined text link instead of another button */
@@ -361,11 +406,14 @@ textarea:focus-visible {
 }
 
 .main-nav a {
+    align-items: center;
     border-radius: 999px;
     color: var(--rust);
+    display: inline-flex;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.08em;
+    min-height: 44px; /* big enough to tap */
     padding: 10px 18px;
     position: relative;
     transition: background-color 200ms ease, color 200ms ease;
@@ -570,8 +618,13 @@ body.menu-open {
 }
 
 .sidebar-menu .sidebar-social a {
+    align-items: center;
     color: var(--rust);
+    display: inline-flex;
     font-size: 1.2rem;
+    justify-content: center;
+    min-height: 44px; /* big enough to tap */
+    min-width: 44px;
     transition: color 200ms ease;
 }
 
@@ -585,14 +638,17 @@ body.menu-open {
    Footer (torn paper)
    ========================================================== */
 .footer {
+    /* The torn paper picture only covers the top edge; the rust colour
+       underneath fills the rest, so the tear never looks stretched. */
+    background-color: var(--footer-rust);
     background-image: url('../images/footer-paper.webp');
     background-position: center top;
     background-repeat: no-repeat;
-    background-size: 100% 100%;
+    background-size: 100% min(37.5vw, 420px);
     color: var(--cream);
     margin-top: var(--space-8);
-    min-height: 240px;
-    padding: 135px var(--gutter) var(--space-4);
+    /* Start the content below the tear on every screen size */
+    padding: calc(min(15vw, 164px) + var(--space-4)) var(--gutter) var(--space-4);
 }
 
 .footer-content {
@@ -631,7 +687,7 @@ body.menu-open {
     color: var(--cream);
     display: inline-block;
     font-size: 0.8rem;
-    padding: 6px 0;
+    padding: 12px 4px; /* about 44px tall, easy to tap */
     font-weight: 500;
     letter-spacing: 0.06em;
     transition: opacity 200ms ease;
@@ -654,15 +710,15 @@ body.menu-open {
     display: inline-block;
     font-size: 1.25rem;
     line-height: 1;
-    padding: 6px;
+    padding: 12px;
     transition: opacity 200ms ease;
 }
 
 .footer p {
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     margin: 0;
-    opacity: 0.8;
-    white-space: nowrap;
+    opacity: 0.85;
+    text-wrap: balance;
 }
 
 /* ==========================================================
@@ -794,8 +850,7 @@ body.menu-open {
     }
 
     .footer {
-        min-height: 0;
-        padding: 100px var(--gutter) var(--space-3);
+        padding-bottom: var(--space-3);
     }
 
     .footer-content {
@@ -815,8 +870,14 @@ body.menu-open {
 
     .footer-nav {
         flex-wrap: wrap;
-        gap: 10px var(--space-2);
+        gap: 0 var(--space-2);
         justify-content: center;
+    }
+
+    /* Links keep their 44px height but lose the side padding, so all five fit on one line */
+    .footer-nav a {
+        padding-left: 0;
+        padding-right: 0;
     }
 }
 

@@ -152,24 +152,25 @@ button {
    4. PRESSED: every button shrinks a tiny bit while you press
       it, so you can feel that it worked. This stays on even
       with "reduce motion", because it is tiny and helpful.
+      Disabled buttons never shrink.
    ---------------------------------------------------------- */
-.btn:active,
-.text-link:active,
-.filter-btn:active,
-.main-nav a:active,
-.bottom-nav a:active,
-.site-menu-toggle:active,
-.map-directions-btn:active,
-.form-buttons button:active,
-.social-links a:active,
-.footer-social a:active,
-.footer-nav a:active,
-.sidebar-social a:active,
-.logo:active,
-.contact-details a[href^="mailto"]:active,
-.gallery-lightbox button:active,
-.sidebar-menu > a:active,
-.gallery-image-trigger:active {
+.btn:not(:disabled):active,
+.text-link:not(:disabled):active,
+.filter-btn:not(:disabled):active,
+.main-nav a:not(:disabled):active,
+.bottom-nav a:not(:disabled):active,
+.site-menu-toggle:not(:disabled):active,
+.map-directions-btn:not(:disabled):active,
+.form-buttons button:not(:disabled):active,
+.social-links a:not(:disabled):active,
+.footer-social a:not(:disabled):active,
+.footer-nav a:not(:disabled):active,
+.sidebar-social a:not(:disabled):active,
+.logo:not(:disabled):active,
+.contact-details a[href^="mailto"]:not(:disabled):active,
+.gallery-lightbox button:not(:disabled):active,
+.sidebar-menu > a:not(:disabled):active,
+.gallery-image-trigger:not(:disabled):active {
     scale: 0.96;
 }
 
