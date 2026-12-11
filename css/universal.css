@@ -98,6 +98,10 @@
     --shadow-lift: 0 12px 24px rgba(91, 47, 18, 0.2);
     --shadow-soft: 0 3px 8px rgba(91, 47, 18, 0.12);
 
+    /* Notebook paper: faint ruled lines and a pink margin line */
+    --paper-lines: repeating-linear-gradient(transparent 0, transparent 31px, #EAD9C8 31px, #EAD9C8 32px);
+    --margin-line: #E7B9A6;
+
     /* Rounded corners (paper and photos stay square on purpose) */
     --radius-pill: 999px;
     --radius-card: 14px;
@@ -308,12 +312,10 @@ textarea:focus-visible {
     transition: background-color 200ms ease, scale 160ms var(--ease-out);
 }
 
-.btn:hover {
-    background: var(--orange);
-}
-
-.btn:active {
-    scale: 0.97;
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+        background: var(--orange);
+    }
 }
 
 /* Second action: an underlined text link instead of another button */
@@ -326,8 +328,10 @@ textarea:focus-visible {
     transition: color 200ms ease;
 }
 
-.text-link:hover {
-    color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+        color: var(--orange);
+    }
 }
 
 /* ==========================================================
@@ -367,8 +371,10 @@ textarea:focus-visible {
     transition: background-color 200ms ease, color 200ms ease;
 }
 
-.main-nav a:hover {
-    background: rgba(137, 51, 10, 0.1);
+@media (hover: hover) and (pointer: fine) {
+    .main-nav a:hover {
+        background: rgba(137, 51, 10, 0.1);
+    }
 }
 
 .main-nav a.active,
@@ -391,8 +397,10 @@ textarea:focus-visible {
     transition: transform 180ms ease;
 }
 
-.main-nav a:hover::after {
-    transform: scaleX(1);
+@media (hover: hover) and (pointer: fine) {
+    .main-nav a:hover::after {
+        transform: scaleX(1);
+    }
 }
 
 .nav-icon {
@@ -421,13 +429,11 @@ textarea:focus-visible {
     width: 46px;
 }
 
-.site-menu-toggle:hover {
-    background: var(--rust);
-    color: var(--cream);
-}
-
-.site-menu-toggle:active {
-    scale: 0.92;
+@media (hover: hover) and (pointer: fine) {
+    .site-menu-toggle:hover {
+        background: var(--rust);
+        color: var(--cream);
+    }
 }
 
 .site-menu-toggle i {
@@ -524,8 +530,10 @@ body.menu-open {
     transition: color 200ms ease, translate 200ms var(--ease-out);
 }
 
-.sidebar-menu > a:not(.sidebar-logo):hover {
-    color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+    .sidebar-menu > a:not(.sidebar-logo):hover {
+        color: var(--orange);
+    }
 }
 
 /* Current page in the sidebar */
@@ -567,8 +575,10 @@ body.menu-open {
     transition: color 200ms ease;
 }
 
-.sidebar-menu .sidebar-social a:hover {
-    color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+    .sidebar-menu .sidebar-social a:hover {
+        color: var(--orange);
+    }
 }
 
 /* ==========================================================
@@ -627,9 +637,11 @@ body.menu-open {
     transition: opacity 200ms ease;
 }
 
-.footer-nav a:hover,
-.footer-social a:hover {
-    opacity: 0.7;
+@media (hover: hover) and (pointer: fine) {
+    .footer-nav a:hover,
+    .footer-social a:hover {
+        opacity: 0.7;
+    }
 }
 
 .footer-social {

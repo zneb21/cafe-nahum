@@ -222,8 +222,10 @@
     transition: color 200ms ease;
 }
 
-.map-directions-btn:hover {
-    color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+    .map-directions-btn:hover {
+        color: var(--orange);
+    }
 }
 
 /* ---------- Details | form ---------- */
@@ -258,9 +260,11 @@
     transition: border-color 200ms ease, color 200ms ease;
 }
 
-.contact-details a[href^="mailto"]:hover {
-    border-color: var(--orange);
-    color: var(--orange-text);
+@media (hover: hover) and (pointer: fine) {
+    .contact-details a[href^="mailto"]:hover {
+        border-color: var(--orange);
+        color: var(--orange-text);
+    }
 }
 
 .follow-title {
@@ -281,7 +285,7 @@
     font-weight: 500;
     gap: 12px;
     padding: 10px 0;
-    transition: color 200ms ease, padding-left 250ms var(--ease-out);
+    transition: color var(--fast) ease;
 }
 
 .social-links a i {
@@ -292,10 +296,13 @@
     content: '\2192';
     margin-left: auto;
     opacity: 0.5;
+    transition: translate var(--medium) var(--ease-out);
 }
 
-.social-links a:hover {
-    color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+    .social-links a:hover {
+        color: var(--orange);
+    }
 }
 
 /* ---------- Form: a note card ---------- */
@@ -410,12 +417,10 @@
     transition: background-color 200ms ease, scale 160ms var(--ease-out);
 }
 
-.form-buttons button:hover {
-    background: var(--orange);
-}
-
-.form-buttons button:active {
-    scale: 0.97;
+@media (hover: hover) and (pointer: fine) {
+    .form-buttons button:hover {
+        background: var(--orange);
+    }
 }
 
 .form-buttons button[type="reset"] {
@@ -426,8 +431,10 @@
     padding: 0 0 2px;
 }
 
-.form-buttons button[type="reset"]:hover {
-    color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+    .form-buttons button[type="reset"]:hover {
+        color: var(--orange);
+    }
 }
 
 /* ---------- Validation feedback (used by js/contact.js) ---------- */
@@ -513,8 +520,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .social-links a:hover {
-        padding-left: 6px;
+    .social-links a:hover::after {
+        translate: 6px 0;
     }
 }
 
